@@ -82,4 +82,22 @@ export const team: TeamMember[] = [
       "Infraestructura cloud y automatización",
     ],
   },
+  {
+    id: 5,
+    name: "Cristóbal Castro",
+    role: "Encargado de Marketing",
+    tag: "Equipo",
+    email: "ccastro@methodical.cl",
+    photo: "/team/Cristobal.jpeg",
+    specialty:
+      "Desarrollo comercial - Marketing digital - Creación de contenido audiovisual",
+    bio: "Ingeniero Comercial de la Universidad Adolfo Ibáñez, con formación en estrategia y gestión. Cuenta con experiencia en desarrollo comercial, marketing digital y creación de contenido audiovisual, y se enfoca en comunicar con claridad el valor de cada proyecto y acercar Methodical a nuevas organizaciones.",
+    experience: [
+      "Estrategia y gestión comercial",
+      "Desarrollo comercial y relación con clientes",
+      "Marketing digital",
+      "Creación de contenido audiovisual",
+    ],
+    linkedin: "https://www.linkedin.com/in/cristobalcastroc/",
+  },
 ];
