@@ -7,7 +7,6 @@
     <laneSet id="LaneSet_IO_C">
       <lane id="Lane_Ger" name="Gerente de Proyectos">
         <flowNodeRef>Start</flowNodeRef>
-        <flowNodeRef>Fotos</flowNodeRef>
         <flowNodeRef>Avance</flowNodeRef>
         <flowNodeRef>GwDudas</flowNodeRef>
         <flowNodeRef>Contrastar</flowNodeRef>
@@ -18,6 +17,8 @@
         <flowNodeRef>Presentar</flowNodeRef>
         <flowNodeRef>GwAtraso</flowNodeRef>
         <flowNodeRef>Explicar</flowNodeRef>
+        <flowNodeRef>GwApoyo</flowNodeRef>
+        <flowNodeRef>GwApoyoJoin</flowNodeRef>
         <flowNodeRef>GwAtrasoJoin</flowNodeRef>
         <flowNodeRef>Anotar</flowNodeRef>
         <flowNodeRef>End</flowNodeRef>
@@ -30,18 +31,15 @@
         <flowNodeRef>GwBajo</flowNodeRef>
         <flowNodeRef>Alerta</flowNodeRef>
         <flowNodeRef>GwBajoJoin</flowNodeRef>
+        <flowNodeRef>Asignar</flowNodeRef>
         <flowNodeRef>Cuestionar</flowNodeRef>
       </lane>
     </laneSet>
     <startEvent id="Start" name="Informes de obra recibidos (viernes o fin de semana)">
       <outgoing>f01</outgoing>
     </startEvent>
-    <userTask id="Fotos" name="Revisar fotos de la semana">
+    <userTask id="Avance" name="Revisar fotos, avance y ruta crítica">
       <incoming>f01</incoming>
-      <outgoing>f02</outgoing>
-    </userTask>
-    <userTask id="Avance" name="Revisar avance, ruta crítica y problemas">
-      <incoming>f02</incoming>
       <outgoing>f03</outgoing>
     </userTask>
     <exclusiveGateway id="GwDudas" name="¿Hay dudas sobre lo informado?">
@@ -100,30 +98,43 @@
     <exclusiveGateway id="GwAtraso" name="¿La obra va atrasada?">
       <incoming>f16</incoming>
       <outgoing>f17</outgoing>
-      <outgoing>f19</outgoing>
+      <outgoing>f23</outgoing>
     </exclusiveGateway>
-    <manualTask id="Explicar" name="Explicar la causa de palabra">
+    <manualTask id="Explicar" name="Explicar causa y medidas de recuperación">
       <incoming>f17</incoming>
       <outgoing>f18</outgoing>
     </manualTask>
-    <exclusiveGateway id="GwAtrasoJoin">
+    <exclusiveGateway id="GwApoyo" name="¿Requiere apoyo de gerencia?">
       <incoming>f18</incoming>
+      <outgoing>f19</outgoing>
+      <outgoing>f21</outgoing>
+    </exclusiveGateway>
+    <manualTask id="Asignar" name="Asignar quién destraba la medida">
       <incoming>f19</incoming>
       <outgoing>f20</outgoing>
-    </exclusiveGateway>
-    <manualTask id="Cuestionar" name="Cuestionar fotos, atrasos y problemas">
-      <incoming>f20</incoming>
-      <outgoing>f21</outgoing>
     </manualTask>
-    <manualTask id="Anotar" name="Anotar temas a revisar en terreno">
+    <exclusiveGateway id="GwApoyoJoin">
+      <incoming>f20</incoming>
       <incoming>f21</incoming>
       <outgoing>f22</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="GwAtrasoJoin">
+      <incoming>f22</incoming>
+      <incoming>f23</incoming>
+      <outgoing>f24</outgoing>
+    </exclusiveGateway>
+    <manualTask id="Cuestionar" name="Cuestionar fotos, atrasos y problemas">
+      <incoming>f24</incoming>
+      <outgoing>f25</outgoing>
+    </manualTask>
+    <manualTask id="Anotar" name="Anotar temas a revisar en terreno">
+      <incoming>f25</incoming>
+      <outgoing>f26</outgoing>
     </manualTask>
     <endEvent id="End" name="Obras revisadas; acuerdos sin registro">
-      <incoming>f22</incoming>
+      <incoming>f26</incoming>
     </endEvent>
-    <sequenceFlow id="f01" sourceRef="Start" targetRef="Fotos" />
-    <sequenceFlow id="f02" sourceRef="Fotos" targetRef="Avance" />
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="Avance" />
     <sequenceFlow id="f03" sourceRef="Avance" targetRef="GwDudas" />
     <sequenceFlow id="f04" name="Sí" sourceRef="GwDudas" targetRef="Contrastar" />
     <sequenceFlow id="f05" sourceRef="Contrastar" targetRef="GwDudasJoin" />
@@ -139,11 +150,15 @@
     <sequenceFlow id="f15" sourceRef="GwBajoJoin" targetRef="Presentar" />
     <sequenceFlow id="f16" sourceRef="Presentar" targetRef="GwAtraso" />
     <sequenceFlow id="f17" name="Sí" sourceRef="GwAtraso" targetRef="Explicar" />
-    <sequenceFlow id="f18" sourceRef="Explicar" targetRef="GwAtrasoJoin" />
-    <sequenceFlow id="f19" name="No" sourceRef="GwAtraso" targetRef="GwAtrasoJoin" />
-    <sequenceFlow id="f20" sourceRef="GwAtrasoJoin" targetRef="Cuestionar" />
-    <sequenceFlow id="f21" sourceRef="Cuestionar" targetRef="Anotar" />
-    <sequenceFlow id="f22" sourceRef="Anotar" targetRef="End" />
+    <sequenceFlow id="f18" sourceRef="Explicar" targetRef="GwApoyo" />
+    <sequenceFlow id="f19" name="Sí" sourceRef="GwApoyo" targetRef="Asignar" />
+    <sequenceFlow id="f20" sourceRef="Asignar" targetRef="GwApoyoJoin" />
+    <sequenceFlow id="f21" name="No" sourceRef="GwApoyo" targetRef="GwApoyoJoin" />
+    <sequenceFlow id="f22" sourceRef="GwApoyoJoin" targetRef="GwAtrasoJoin" />
+    <sequenceFlow id="f23" name="No" sourceRef="GwAtraso" targetRef="GwAtrasoJoin" />
+    <sequenceFlow id="f24" sourceRef="GwAtrasoJoin" targetRef="Cuestionar" />
+    <sequenceFlow id="f25" sourceRef="Cuestionar" targetRef="Anotar" />
+    <sequenceFlow id="f26" sourceRef="Anotar" targetRef="End" />
   </process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_IO_C">
@@ -169,38 +184,34 @@
           <omgdc:Bounds x="234" y="251" width="132" height="42" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Fotos_di" bpmnElement="Fotos">
+      <bpmndi:BPMNShape id="Avance_di" bpmnElement="Avance">
         <omgdc:Bounds x="430" y="185" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Avance_di" bpmnElement="Avance">
-        <omgdc:Bounds x="610" y="185" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GwDudas_di" bpmnElement="GwDudas" isMarkerVisible="true">
-        <omgdc:Bounds x="815" y="200" width="50" height="50" />
+        <omgdc:Bounds x="635" y="200" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="774" y="164" width="132" height="28" />
+          <omgdc:Bounds x="594" y="164" width="132" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Contrastar_di" bpmnElement="Contrastar">
-        <omgdc:Bounds x="970" y="315" width="100" height="80" />
+        <omgdc:Bounds x="790" y="315" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GwDudasJoin_di" bpmnElement="GwDudasJoin" isMarkerVisible="true">
-        <omgdc:Bounds x="1175" y="200" width="50" height="50" />
+        <omgdc:Bounds x="995" y="200" width="50" height="50" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lunes_di" bpmnElement="Lunes">
-        <omgdc:Bounds x="1362" y="207" width="36" height="36" />
+        <omgdc:Bounds x="1182" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1314" y="251" width="132" height="28" />
+          <omgdc:Bounds x="1134" y="251" width="132" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="LnkBandaCOut_di" bpmnElement="LnkBandaCOut">
-        <omgdc:Bounds x="1542" y="207" width="36" height="36" />
+        <omgdc:Bounds x="1362" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1530" y="251" width="60" height="14" />
+          <omgdc:Bounds x="1350" y="251" width="60" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="LnkBandaCIn_di" bpmnElement="LnkBandaCIn">
@@ -242,66 +253,76 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Explicar_di" bpmnElement="Explicar">
-        <omgdc:Bounds x="1690" y="575" width="100" height="80" />
+        <omgdc:Bounds x="1510" y="575" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwApoyo_di" bpmnElement="GwApoyo" isMarkerVisible="true">
+        <omgdc:Bounds x="1715" y="590" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1674" y="554" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Asignar_di" bpmnElement="Asignar">
+        <omgdc:Bounds x="1690" y="835" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwApoyoJoin_di" bpmnElement="GwApoyoJoin" isMarkerVisible="true">
+        <omgdc:Bounds x="1895" y="590" width="50" height="50" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GwAtrasoJoin_di" bpmnElement="GwAtrasoJoin" isMarkerVisible="true">
-        <omgdc:Bounds x="1895" y="460" width="50" height="50" />
+        <omgdc:Bounds x="2075" y="460" width="50" height="50" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Cuestionar_di" bpmnElement="Cuestionar">
-        <omgdc:Bounds x="2050" y="835" width="100" height="80" />
+        <omgdc:Bounds x="2230" y="835" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Anotar_di" bpmnElement="Anotar">
-        <omgdc:Bounds x="2230" y="445" width="100" height="80" />
+        <omgdc:Bounds x="2410" y="445" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_di" bpmnElement="End">
-        <omgdc:Bounds x="2442" y="467" width="36" height="36" />
+        <omgdc:Bounds x="2442" y="597" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="2394" y="511" width="132" height="28" />
+          <omgdc:Bounds x="2394" y="641" width="132" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
         <omgdi:waypoint x="318" y="225" />
         <omgdi:waypoint x="430" y="225" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
-        <omgdi:waypoint x="530" y="225" />
-        <omgdi:waypoint x="610" y="225" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
-        <omgdi:waypoint x="710" y="225" />
-        <omgdi:waypoint x="815" y="225" />
+        <omgdi:waypoint x="530" y="225" />
+        <omgdi:waypoint x="635" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
-        <omgdi:waypoint x="840" y="250" />
-        <omgdi:waypoint x="840" y="355" />
-        <omgdi:waypoint x="970" y="355" />
+        <omgdi:waypoint x="660" y="250" />
+        <omgdi:waypoint x="660" y="355" />
+        <omgdi:waypoint x="790" y="355" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="849" y="294.5" width="28" height="16" />
+          <omgdc:Bounds x="669" y="294.5" width="28" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
-        <omgdi:waypoint x="1070" y="355" />
-        <omgdi:waypoint x="1200" y="355" />
-        <omgdi:waypoint x="1200" y="250" />
+        <omgdi:waypoint x="890" y="355" />
+        <omgdi:waypoint x="1020" y="355" />
+        <omgdi:waypoint x="1020" y="250" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
-        <omgdi:waypoint x="865" y="225" />
-        <omgdi:waypoint x="1175" y="225" />
+        <omgdi:waypoint x="685" y="225" />
+        <omgdi:waypoint x="995" y="225" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1006" y="203" width="28" height="16" />
+          <omgdc:Bounds x="826" y="203" width="28" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
-        <omgdi:waypoint x="1225" y="225" />
-        <omgdi:waypoint x="1362" y="225" />
+        <omgdi:waypoint x="1045" y="225" />
+        <omgdi:waypoint x="1182" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
-        <omgdi:waypoint x="1398" y="225" />
-        <omgdi:waypoint x="1542" y="225" />
+        <omgdi:waypoint x="1218" y="225" />
+        <omgdi:waypoint x="1362" y="225" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
         <omgdi:waypoint x="318" y="485" />
@@ -351,39 +372,61 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
         <omgdi:waypoint x="1560" y="510" />
-        <omgdi:waypoint x="1560" y="615" />
-        <omgdi:waypoint x="1690" y="615" />
+        <omgdi:waypoint x="1560" y="575" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1569" y="554.5" width="28" height="16" />
+          <omgdc:Bounds x="1569" y="534.5" width="28" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
-        <omgdi:waypoint x="1790" y="615" />
-        <omgdi:waypoint x="1920" y="615" />
-        <omgdi:waypoint x="1920" y="510" />
+        <omgdi:waypoint x="1610" y="615" />
+        <omgdi:waypoint x="1715" y="615" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
-        <omgdi:waypoint x="1585" y="485" />
-        <omgdi:waypoint x="1895" y="485" />
+        <omgdi:waypoint x="1740" y="640" />
+        <omgdi:waypoint x="1740" y="835" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1726" y="463" width="28" height="16" />
+          <omgdc:Bounds x="1749" y="729.5" width="28" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f20_di" bpmnElement="f20">
-        <omgdi:waypoint x="1945" y="485" />
-        <omgdi:waypoint x="1997.5" y="485" />
-        <omgdi:waypoint x="1997.5" y="875" />
-        <omgdi:waypoint x="2050" y="875" />
+        <omgdi:waypoint x="1790" y="875" />
+        <omgdi:waypoint x="1920" y="875" />
+        <omgdi:waypoint x="1920" y="640" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f21_di" bpmnElement="f21">
-        <omgdi:waypoint x="2150" y="875" />
-        <omgdi:waypoint x="2190" y="875" />
-        <omgdi:waypoint x="2190" y="485" />
-        <omgdi:waypoint x="2230" y="485" />
+        <omgdi:waypoint x="1765" y="615" />
+        <omgdi:waypoint x="1895" y="615" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1816" y="593" width="28" height="16" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f22_di" bpmnElement="f22">
-        <omgdi:waypoint x="2330" y="485" />
-        <omgdi:waypoint x="2442" y="485" />
+        <omgdi:waypoint x="1945" y="615" />
+        <omgdi:waypoint x="2100" y="615" />
+        <omgdi:waypoint x="2100" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f23_di" bpmnElement="f23">
+        <omgdi:waypoint x="1585" y="485" />
+        <omgdi:waypoint x="2075" y="485" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1816" y="463" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f24_di" bpmnElement="f24">
+        <omgdi:waypoint x="2125" y="485" />
+        <omgdi:waypoint x="2177.5" y="485" />
+        <omgdi:waypoint x="2177.5" y="875" />
+        <omgdi:waypoint x="2230" y="875" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f25_di" bpmnElement="f25">
+        <omgdi:waypoint x="2330" y="875" />
+        <omgdi:waypoint x="2370" y="875" />
+        <omgdi:waypoint x="2370" y="485" />
+        <omgdi:waypoint x="2410" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f26_di" bpmnElement="f26">
+        <omgdi:waypoint x="2460" y="525" />
+        <omgdi:waypoint x="2460" y="597" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

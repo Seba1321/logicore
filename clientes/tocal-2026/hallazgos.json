@@ -34,6 +34,34 @@
       "archivo_path": "hammer/informe-de-obra-d-visita-terreno-seguimiento.png",
       "archivo_url": null,
       "orden": 5
+    },
+    {
+      "proceso_slug": "informe-de-prevencion",
+      "titulo": "Matriz de madurez — Informe de Prevención",
+      "archivo_path": "hammer/informe-de-prevencion.png",
+      "archivo_url": null,
+      "orden": 1
+    },
+    {
+      "proceso_slug": "informe-de-prevencion",
+      "titulo": "Archivo Documental DS 44",
+      "archivo_path": "hammer/informe-de-prevencion-b-archivo-documental-ds44.png",
+      "archivo_url": null,
+      "orden": 2
+    },
+    {
+      "proceso_slug": "informe-de-prevencion",
+      "titulo": "Accidentes e Incidentes",
+      "archivo_path": "hammer/informe-de-prevencion-c-accidentes-incidentes.png",
+      "archivo_url": null,
+      "orden": 3
+    },
+    {
+      "proceso_slug": "informe-de-prevencion",
+      "titulo": "Solicitud y Fiscalización",
+      "archivo_path": "hammer/informe-de-prevencion-d-solicitud-fiscalizacion.png",
+      "archivo_url": null,
+      "orden": 4
     }
   ]
 }

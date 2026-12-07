@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_IP_C" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_IP_C">
+    <participant id="P_C" name="IP-C · Accidentes y enfermedades profesionales (TO-BE) — Tocal" processRef="Process_IP_C" />
+    <participant id="P_AUT" name="Inspección y Seremi" />
+    <participant id="P_MUT" name="Mutual" />
+    <messageFlow id="m01" name="Aviso inmediato" sourceRef="Avisar" targetRef="P_AUT" />
+    <messageFlow id="m02" name="DIAT" sourceRef="Diat" targetRef="P_MUT" />
+    <messageFlow id="m03" name="DIEP" sourceRef="Diep" targetRef="P_MUT" />
+  </collaboration>
+  <process id="Process_IP_C" isExecutable="false">
+    <laneSet id="LaneSet_IP_C">
+      <lane id="Lane_Prev" name="Prevencionista de Obra">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>GwEP</flowNodeRef>
+        <flowNodeRef>Alertar</flowNodeRef>
+        <flowNodeRef>GwGrave</flowNodeRef>
+        <flowNodeRef>Avisar</flowNodeRef>
+        <flowNodeRef>GwGraveJoin</flowNodeRef>
+        <flowNodeRef>GwLesion</flowNodeRef>
+        <flowNodeRef>Diat</flowNodeRef>
+        <flowNodeRef>GwLesionJoin</flowNodeRef>
+        <flowNodeRef>Diep</flowNodeRef>
+        <flowNodeRef>GwEPJoin</flowNodeRef>
+        <flowNodeRef>Investigar</flowNodeRef>
+        <flowNodeRef>Medidas</flowNodeRef>
+        <flowNodeRef>Registrar</flowNodeRef>
+        <flowNodeRef>Tasas</flowNodeRef>
+        <flowNodeRef>End</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Accidente, incidente o enfermedad profesional">
+      <outgoing>f01</outgoing>
+    </startEvent>
+    <exclusiveGateway id="GwEP" name="¿Es enfermedad profesional?">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+      <outgoing>f12</outgoing>
+    </exclusiveGateway>
+    <userTask id="Alertar" name="Alertar a gerencia por WhatsApp">
+      <incoming>f02</incoming>
+      <outgoing>f03</outgoing>
+    </userTask>
+    <exclusiveGateway id="GwGrave" name="¿Es grave o fatal?">
+      <incoming>f03</incoming>
+      <outgoing>f04</outgoing>
+      <outgoing>f06</outgoing>
+    </exclusiveGateway>
+    <sendTask id="Avisar" name="Suspender la faena y avisar a la autoridad">
+      <incoming>f04</incoming>
+      <outgoing>f05</outgoing>
+    </sendTask>
+    <exclusiveGateway id="GwGraveJoin">
+      <incoming>f05</incoming>
+      <incoming>f06</incoming>
+      <outgoing>f07</outgoing>
+    </exclusiveGateway>
+    <exclusiveGateway id="GwLesion" name="¿Hay persona lesionada?">
+      <incoming>f07</incoming>
+      <outgoing>f08</outgoing>
+      <outgoing>f10</outgoing>
+    </exclusiveGateway>
+    <sendTask id="Diat" name="Presentar la DIAT a la mutual">
+      <incoming>f08</incoming>
+      <outgoing>f09</outgoing>
+    </sendTask>
+    <exclusiveGateway id="GwLesionJoin">
+      <incoming>f09</incoming>
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </exclusiveGateway>
+    <sendTask id="Diep" name="Presentar la DIEP a la mutual">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+    </sendTask>
+    <exclusiveGateway id="GwEPJoin">
+      <incoming>f11</incoming>
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+    </exclusiveGateway>
+    <userTask id="Investigar" name="Investigar las causas">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+    </userTask>
+    <userTask id="Medidas" name="Definir medidas correctivas">
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+    </userTask>
+    <userTask id="Registrar" name="Registrar el evento y los días perdidos">
+      <incoming>f16</incoming>
+      <outgoing>f17</outgoing>
+      <dataOutputAssociation id="DataOut_Estad">
+        <targetRef>Data_Estad</targetRef>
+      </dataOutputAssociation>
+    </userTask>
+    <userTask id="Tasas" name="Actualizar tasas del mes">
+      <incoming>f17</incoming>
+      <outgoing>f18</outgoing>
+    </userTask>
+    <endEvent id="End" name="Evento investigado y en la estadística">
+      <incoming>f18</incoming>
+    </endEvent>
+    <dataObjectReference id="Data_Estad" name="Registro de accidentes (GES-DPR-007)" dataObjectRef="DataObject_Estad" />
+    <dataObject id="DataObject_Estad" />
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="GwEP" />
+    <sequenceFlow id="f02" name="No" sourceRef="GwEP" targetRef="Alertar" />
+    <sequenceFlow id="f03" sourceRef="Alertar" targetRef="GwGrave" />
+    <sequenceFlow id="f04" name="Sí" sourceRef="GwGrave" targetRef="Avisar" />
+    <sequenceFlow id="f05" sourceRef="Avisar" targetRef="GwGraveJoin" />
+    <sequenceFlow id="f06" name="No" sourceRef="GwGrave" targetRef="GwGraveJoin" />
+    <sequenceFlow id="f07" sourceRef="GwGraveJoin" targetRef="GwLesion" />
+    <sequenceFlow id="f08" name="Sí" sourceRef="GwLesion" targetRef="Diat" />
+    <sequenceFlow id="f09" sourceRef="Diat" targetRef="GwLesionJoin" />
+    <sequenceFlow id="f10" name="No" sourceRef="GwLesion" targetRef="GwLesionJoin" />
+    <sequenceFlow id="f11" sourceRef="GwLesionJoin" targetRef="GwEPJoin" />
+    <sequenceFlow id="f12" name="Sí" sourceRef="GwEP" targetRef="Diep" />
+    <sequenceFlow id="f13" sourceRef="Diep" targetRef="GwEPJoin" />
+    <sequenceFlow id="f14" sourceRef="GwEPJoin" targetRef="Investigar" />
+    <sequenceFlow id="f15" sourceRef="Investigar" targetRef="Medidas" />
+    <sequenceFlow id="f16" sourceRef="Medidas" targetRef="Registrar" />
+    <sequenceFlow id="f17" sourceRef="Registrar" targetRef="Tasas" />
+    <sequenceFlow id="f18" sourceRef="Tasas" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_IP_C">
+      <bpmndi:BPMNShape id="P_C_di" bpmnElement="P_C" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="2230" height="650" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Prev_di" bpmnElement="Lane_Prev" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="2200" height="650" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <omgdc:Bounds x="282" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="234" y="381" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwEP_di" bpmnElement="GwEP" isMarkerVisible="true">
+        <omgdc:Bounds x="455" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="414" y="294" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Alertar_di" bpmnElement="Alertar">
+        <omgdc:Bounds x="610" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwGrave_di" bpmnElement="GwGrave" isMarkerVisible="true">
+        <omgdc:Bounds x="815" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="784.6" y="388" width="110.8" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Avisar_di" bpmnElement="Avisar">
+        <omgdc:Bounds x="790" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwGraveJoin_di" bpmnElement="GwGraveJoin" isMarkerVisible="true">
+        <omgdc:Bounds x="995" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwLesion_di" bpmnElement="GwLesion" isMarkerVisible="true">
+        <omgdc:Bounds x="1175" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1134" y="308" width="132" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Diat_di" bpmnElement="Diat">
+        <omgdc:Bounds x="1150" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwLesionJoin_di" bpmnElement="GwLesionJoin" isMarkerVisible="true">
+        <omgdc:Bounds x="1355" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Diep_di" bpmnElement="Diep">
+        <omgdc:Bounds x="430" y="705" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwEPJoin_di" bpmnElement="GwEPJoin" isMarkerVisible="true">
+        <omgdc:Bounds x="1535" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Investigar_di" bpmnElement="Investigar">
+        <omgdc:Bounds x="1690" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Medidas_di" bpmnElement="Medidas">
+        <omgdc:Bounds x="1870" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Registrar_di" bpmnElement="Registrar">
+        <omgdc:Bounds x="2050" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tasas_di" bpmnElement="Tasas">
+        <omgdc:Bounds x="2230" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <omgdc:Bounds x="2262" y="467" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2214" y="511" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Estad_di" bpmnElement="Data_Estad">
+        <omgdc:Bounds x="2082" y="460" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2034" y="516" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_AUT_di" bpmnElement="P_AUT" isHorizontal="true">
+        <omgdc:Bounds x="160" y="26" width="2230" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_MUT_di" bpmnElement="P_MUT" isHorizontal="true">
+        <omgdc:Bounds x="160" y="844" width="2230" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="355" />
+        <omgdi:waypoint x="455" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="505" y="355" />
+        <omgdi:waypoint x="610" y="355" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="543.5" y="333" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="710" y="355" />
+        <omgdi:waypoint x="815" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="840" y="330" />
+        <omgdi:waypoint x="840" y="265" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="849" y="289.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="890" y="225" />
+        <omgdi:waypoint x="1020" y="225" />
+        <omgdi:waypoint x="1020" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="865" y="355" />
+        <omgdi:waypoint x="995" y="355" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="916" y="333" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="1045" y="355" />
+        <omgdi:waypoint x="1175" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1200" y="380" />
+        <omgdi:waypoint x="1200" y="445" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1209" y="404.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
+        <omgdi:waypoint x="1250" y="485" />
+        <omgdi:waypoint x="1380" y="485" />
+        <omgdi:waypoint x="1380" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <omgdi:waypoint x="1225" y="355" />
+        <omgdi:waypoint x="1355" y="355" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1276" y="333" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <omgdi:waypoint x="1405" y="355" />
+        <omgdi:waypoint x="1535" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <omgdi:waypoint x="480" y="380" />
+        <omgdi:waypoint x="480" y="705" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="489" y="534.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <omgdi:waypoint x="530" y="745" />
+        <omgdi:waypoint x="1560" y="745" />
+        <omgdi:waypoint x="1560" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <omgdi:waypoint x="1585" y="355" />
+        <omgdi:waypoint x="1690" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <omgdi:waypoint x="1790" y="355" />
+        <omgdi:waypoint x="1870" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <omgdi:waypoint x="1970" y="355" />
+        <omgdi:waypoint x="2050" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <omgdi:waypoint x="2150" y="355" />
+        <omgdi:waypoint x="2230" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <omgdi:waypoint x="2280" y="395" />
+        <omgdi:waypoint x="2280" y="467" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m01_di" bpmnElement="m01">
+        <omgdi:waypoint x="840" y="185" />
+        <omgdi:waypoint x="840" y="126" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="848" y="147.5" width="94" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m02_di" bpmnElement="m02">
+        <omgdi:waypoint x="1200" y="525" />
+        <omgdi:waypoint x="1200" y="844" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1208" y="676.5" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m03_di" bpmnElement="m03">
+        <omgdi:waypoint x="480" y="785" />
+        <omgdi:waypoint x="480" y="844" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="488" y="806.5" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOut_Estad_di" bpmnElement="DataOut_Estad">
+        <omgdi:waypoint x="2100" y="395" />
+        <omgdi:waypoint x="2100" y="460" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

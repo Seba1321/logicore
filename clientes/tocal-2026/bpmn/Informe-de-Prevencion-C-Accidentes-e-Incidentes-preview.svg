@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2290" height="978" viewBox="0 0 2290 978">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="sf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#111"/></marker><marker id="mf" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0.5,0.5 L10,4.5 L0.5,8.5 z" fill="#fff" stroke="#555" stroke-width="1"/></marker></defs>
+<rect x="30.0" y="30.0" width="2230.0" height="100.0" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="30.0" y="30.0" width="30" height="100.0" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<g transform="translate(45.0,80.0) rotate(-90)"><text x="0.0" y="-2.0" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">Inspección y</text><text x="0.0" y="9.0" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">Seremi</text></g>
+<rect x="30.0" y="164.0" width="2230.0" height="650.0" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="30.0" y="164.0" width="30" height="650.0" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<g transform="translate(45.0,489.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">IP-C · Accidentes y enfermedades profesionales (TO-BE) — Tocal</text></g>
+<rect x="30.0" y="848.0" width="2230.0" height="100.0" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="30.0" y="848.0" width="30" height="100.0" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<g transform="translate(45.0,898.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">Mutual</text></g>
+<rect x="60.0" y="164.0" width="2200.0" height="650.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<rect x="60.0" y="164.0" width="30" height="650.0" fill="#fafafa" stroke="#333" stroke-width="1.4"/>
+<g transform="translate(75.0,489.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Prevencionista de Obra</text></g>
+<polyline points="1970.0,399.0 1970.0,464.0" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#mf)"/>
+<polyline points="188.0,359.0 325.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="375.0,359.0 480.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="417.1" y="337.0" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="427.5" y="349.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">No</text>
+<polyline points="580.0,359.0 685.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="710.0,334.0 710.0,269.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="722.6" y="293.5" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="733.0" y="305.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Sí</text>
+<polyline points="760.0,229.0 890.0,229.0 890.0,334.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="735.0,359.0 865.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="789.6" y="337.0" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="800.0" y="349.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">No</text>
+<polyline points="915.0,359.0 1045.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1070.0,384.0 1070.0,449.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="1082.6" y="408.5" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="1093.0" y="420.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Sí</text>
+<polyline points="1120.0,489.0 1250.0,489.0 1250.0,384.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1095.0,359.0 1225.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="1149.6" y="337.0" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="1160.0" y="349.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">No</text>
+<polyline points="1275.0,359.0 1405.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="350.0,384.0 350.0,709.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="362.6" y="538.5" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="373.0" y="550.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Sí</text>
+<polyline points="400.0,749.0 1430.0,749.0 1430.0,384.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1455.0,359.0 1560.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1660.0,359.0 1740.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1840.0,359.0 1920.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="2020.0,359.0 2100.0,359.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="2150.0,399.0 2150.0,471.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="710.0,189.0 710.0,130.0" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#mf)"/>
+<rect x="713.0" y="151.5" width="104.0" height="14" fill="#fff" opacity="0.9"/>
+<text x="765.0" y="163.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Aviso inmediato</text>
+<polyline points="1070.0,529.0 1070.0,848.0" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#mf)"/>
+<rect x="1086.2" y="680.5" width="33.6" height="14" fill="#fff" opacity="0.9"/>
+<text x="1103.0" y="692.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">DIAT</text>
+<polyline points="350.0,789.0 350.0,848.0" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#mf)"/>
+<rect x="366.2" y="810.5" width="33.6" height="14" fill="#fff" opacity="0.9"/>
+<text x="383.0" y="822.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">DIEP</text>
+<rect x="480.0" y="319.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="491.0" cy="328.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M486.6,335.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="530.0" y="351.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Alertar a</text><text x="530.0" y="363.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">gerencia por</text><text x="530.0" y="375.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">WhatsApp</text>
+<rect x="660.0" y="189.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<rect x="665.5" y="196.0" width="11" height="8" fill="#111" stroke="#111" stroke-width="1.1"/><path d="M665.5,196.0 L671.0,201.0 L676.5,196.0" fill="none" stroke="#fff" stroke-width="1.1"/>
+<text x="710.0" y="221.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Suspender la</text><text x="710.0" y="233.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">faena y avisar</text><text x="710.0" y="245.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">a la autoridad</text>
+<path d="M1952.0,464.0 L1978.0,464.0 L1988.0,474.0 L1988.0,514.0 L1952.0,514.0 Z" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<path d="M1978.0,464.0 L1978.0,474.0 L1988.0,474.0" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="1970.0" y="532.0" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Registro de accidentes</text><text x="1970.0" y="543.0" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">(GES-DPR-007)</text>
+<rect x="1020.0" y="449.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<rect x="1025.5" y="456.0" width="11" height="8" fill="#111" stroke="#111" stroke-width="1.1"/><path d="M1025.5,456.0 L1031.0,461.0 L1036.5,456.0" fill="none" stroke="#fff" stroke-width="1.1"/>
+<text x="1070.0" y="481.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Presentar la</text><text x="1070.0" y="493.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">DIAT a la</text><text x="1070.0" y="505.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">mutual</text>
+<rect x="300.0" y="709.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<rect x="305.5" y="716.0" width="11" height="8" fill="#111" stroke="#111" stroke-width="1.1"/><path d="M305.5,716.0 L311.0,721.0 L316.5,716.0" fill="none" stroke="#fff" stroke-width="1.1"/>
+<text x="350.0" y="741.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Presentar la</text><text x="350.0" y="753.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">DIEP a la</text><text x="350.0" y="765.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">mutual</text>
+<circle cx="2150.0" cy="489.0" r="18.0" fill="#fff" stroke="#111" stroke-width="3.2"/>
+<text x="2150.0" y="527.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Evento investigado y en</text><text x="2150.0" y="539.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">la estadística</text>
+<polygon points="350.0,334.0 375.0,359.0 350.0,384.0 325.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M342.0,351.0 L358.0,367.0 M358.0,351.0 L342.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<text x="350.0" y="310.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">¿Es enfermedad</text><text x="350.0" y="322.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">profesional?</text>
+<polygon points="1430.0,334.0 1455.0,359.0 1430.0,384.0 1405.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1422.0,351.0 L1438.0,367.0 M1438.0,351.0 L1422.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<polygon points="710.0,334.0 735.0,359.0 710.0,384.0 685.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M702.0,351.0 L718.0,367.0 M718.0,351.0 L702.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<text x="710.0" y="403.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">¿Es grave o fatal?</text>
+<polygon points="890.0,334.0 915.0,359.0 890.0,384.0 865.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M882.0,351.0 L898.0,367.0 M898.0,351.0 L882.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<polygon points="1070.0,334.0 1095.0,359.0 1070.0,384.0 1045.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1062.0,351.0 L1078.0,367.0 M1078.0,351.0 L1062.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<text x="1070.0" y="323.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">¿Hay persona lesionada?</text>
+<polygon points="1250.0,334.0 1275.0,359.0 1250.0,384.0 1225.0,359.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1242.0,351.0 L1258.0,367.0 M1258.0,351.0 L1242.0,367.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<rect x="1560.0" y="319.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1571.0" cy="328.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M1566.6,335.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1610.0" y="357.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Investigar las</text><text x="1610.0" y="369.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">causas</text>
+<rect x="1740.0" y="319.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1751.0" cy="328.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M1746.6,335.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1790.0" y="357.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Definir medidas</text><text x="1790.0" y="369.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">correctivas</text>
+<rect x="1920.0" y="319.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1931.0" cy="328.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M1926.6,335.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1970.0" y="351.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Registrar el</text><text x="1970.0" y="363.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">evento y los</text><text x="1970.0" y="375.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">días perdidos</text>
+<circle cx="170.0" cy="359.0" r="18.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="170.0" y="397.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Accidente, incidente o</text><text x="170.0" y="409.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">enfermedad profesional</text>
+<rect x="2100.0" y="319.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="2111.0" cy="328.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M2106.6,335.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="2150.0" y="357.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Actualizar</text><text x="2150.0" y="369.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">tasas del mes</text>
+</svg>

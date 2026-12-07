@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_IP_0" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_IP_0">
+    <participant id="P_IP" name="Informe de Prevención (TO-BE) — Constructora Tocal" processRef="Process_IP_0" />
+    <participant id="P_EXT" name="Inspección o mandante" />
+    <participant id="P_CTTA" name="Contratistas y emisores" />
+    <participant id="P_MUT" name="Mutual" />
+    <messageFlow id="m01" name="Solicitud de antecedentes" sourceRef="P_EXT" targetRef="StartD" />
+    <messageFlow id="m02" name="Antecedentes" sourceRef="SubD" targetRef="P_EXT" />
+    <messageFlow id="m04" name="DIAT / DIEP" sourceRef="SubC" targetRef="P_MUT" />
+    <messageFlow id="m05" name="Respaldos" sourceRef="P_CTTA" targetRef="SubB" />
+  </collaboration>
+  <process id="Process_IP_0" isExecutable="false">
+    <laneSet id="LaneSet_IP_0">
+      <lane id="Lane_Prev" name="Prevencionista de Obra">
+        <flowNodeRef>StartD</flowNodeRef>
+        <flowNodeRef>SubD</flowNodeRef>
+        <flowNodeRef>EndD</flowNodeRef>
+        <flowNodeRef>StartA</flowNodeRef>
+        <flowNodeRef>SubA</flowNodeRef>
+        <flowNodeRef>EndA</flowNodeRef>
+        <flowNodeRef>StartC</flowNodeRef>
+        <flowNodeRef>SubC</flowNodeRef>
+        <flowNodeRef>EndC</flowNodeRef>
+        <flowNodeRef>StartB</flowNodeRef>
+        <flowNodeRef>SubB</flowNodeRef>
+        <flowNodeRef>EndB</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="StartD" name="Solicitud de antecedentes">
+      <outgoing>f01</outgoing>
+      <messageEventDefinition id="MessageEventDefinition_StartD" />
+    </startEvent>
+    <subProcess id="SubD" name="IP-D · Solicitud y fiscalización">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+    </subProcess>
+    <endEvent id="EndD" name="Solicitud respondida">
+      <incoming>f02</incoming>
+    </endEvent>
+    <startEvent id="StartA" name="Cada semana de obra">
+      <outgoing>f03</outgoing>
+      <timerEventDefinition id="TimerEventDefinition_StartA" />
+    </startEvent>
+    <subProcess id="SubA" name="IO-A · Evaluación semanal PDR">
+      <incoming>f03</incoming>
+      <outgoing>f04</outgoing>
+    </subProcess>
+    <endEvent id="EndA" name="Evaluación PDR en el Informe de Obra">
+      <incoming>f04</incoming>
+    </endEvent>
+    <startEvent id="StartC" name="Accidente o enfermedad profesional">
+      <outgoing>f05</outgoing>
+    </startEvent>
+    <subProcess id="SubC" name="IP-C · Accidentes y enfermedades profesionales">
+      <incoming>f05</incoming>
+      <outgoing>f06</outgoing>
+    </subProcess>
+    <endEvent id="EndC" name="Evento investigado y en la estadística">
+      <incoming>f06</incoming>
+    </endEvent>
+    <startEvent id="StartB" name="Obra iniciada">
+      <outgoing>f07</outgoing>
+    </startEvent>
+    <subProcess id="SubB" name="IP-B · Archivo documental DS 44">
+      <incoming>f07</incoming>
+      <outgoing>f08</outgoing>
+    </subProcess>
+    <endEvent id="EndB" name="Índice DS 44 al día">
+      <incoming>f08</incoming>
+    </endEvent>
+    <sequenceFlow id="f01" sourceRef="StartD" targetRef="SubD" />
+    <sequenceFlow id="f02" sourceRef="SubD" targetRef="EndD" />
+    <sequenceFlow id="f03" sourceRef="StartA" targetRef="SubA" />
+    <sequenceFlow id="f04" sourceRef="SubA" targetRef="EndA" />
+    <sequenceFlow id="f05" sourceRef="StartC" targetRef="SubC" />
+    <sequenceFlow id="f06" sourceRef="SubC" targetRef="EndC" />
+    <sequenceFlow id="f07" sourceRef="StartB" targetRef="SubB" />
+    <sequenceFlow id="f08" sourceRef="SubB" targetRef="EndB" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_IP_0">
+      <bpmndi:BPMNShape id="P_IP_di" bpmnElement="P_IP" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="1150" height="390" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Prev_di" bpmnElement="Lane_Prev" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="1120" height="390" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartD_di" bpmnElement="StartD">
+        <omgdc:Bounds x="282" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="234" y="251" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubD_di" bpmnElement="SubD" isExpanded="false">
+        <omgdc:Bounds x="430" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="414" y="273" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndD_di" bpmnElement="EndD">
+        <omgdc:Bounds x="642" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="599" y="251" width="122" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartA_di" bpmnElement="StartA">
+        <omgdc:Bounds x="282" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="241.8" y="381" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubA_di" bpmnElement="SubA" isExpanded="false">
+        <omgdc:Bounds x="430" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="414" y="403" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndA_di" bpmnElement="EndA">
+        <omgdc:Bounds x="642" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="594" y="381" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartC_di" bpmnElement="StartC">
+        <omgdc:Bounds x="822" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="774" y="381" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubC_di" bpmnElement="SubC" isExpanded="false">
+        <omgdc:Bounds x="970" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="954" y="403" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndC_di" bpmnElement="EndC">
+        <omgdc:Bounds x="1182" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1134" y="381" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartB_di" bpmnElement="StartB">
+        <omgdc:Bounds x="822" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="798.6" y="251" width="82.8" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubB_di" bpmnElement="SubB" isExpanded="false">
+        <omgdc:Bounds x="970" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="954" y="273" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndB_di" bpmnElement="EndB">
+        <omgdc:Bounds x="1182" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1141.8" y="251" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_EXT_di" bpmnElement="P_EXT" isHorizontal="true">
+        <omgdc:Bounds x="160" y="26" width="1150" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_CTTA_di" bpmnElement="P_CTTA" isHorizontal="true">
+        <omgdc:Bounds x="160" y="-108" width="1150" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_MUT_di" bpmnElement="P_MUT" isHorizontal="true">
+        <omgdc:Bounds x="160" y="584" width="1150" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="225" />
+        <omgdi:waypoint x="430" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="530" y="225" />
+        <omgdi:waypoint x="642" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="318" y="355" />
+        <omgdi:waypoint x="430" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="530" y="355" />
+        <omgdi:waypoint x="642" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="858" y="355" />
+        <omgdi:waypoint x="970" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="1070" y="355" />
+        <omgdi:waypoint x="1182" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="858" y="225" />
+        <omgdi:waypoint x="970" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1070" y="225" />
+        <omgdi:waypoint x="1182" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m01_di" bpmnElement="m01">
+        <omgdi:waypoint x="300" y="126" />
+        <omgdi:waypoint x="300" y="207" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="308" y="158.5" width="150" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m02_di" bpmnElement="m02">
+        <omgdi:waypoint x="480" y="185" />
+        <omgdi:waypoint x="480" y="126" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="488" y="147.5" width="77.2" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m04_di" bpmnElement="m04">
+        <omgdi:waypoint x="1020" y="395" />
+        <omgdi:waypoint x="1020" y="584" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1028" y="481.5" width="71.6" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m05_di" bpmnElement="m05">
+        <omgdi:waypoint x="1020" y="-8" />
+        <omgdi:waypoint x="1020" y="185" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1028" y="80.5" width="60.4" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

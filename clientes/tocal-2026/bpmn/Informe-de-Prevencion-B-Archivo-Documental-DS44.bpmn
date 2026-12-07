@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_IP_B" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_IP_B">
+    <participant id="P_B" name="IP-B · Archivo documental DS 44 (TO-BE) — Tocal" processRef="Process_IP_B" />
+    <participant id="P_CTTA" name="Contratistas y emisores" />
+    <messageFlow id="m01" name="Solicitud de respaldos" sourceRef="Solicitar" targetRef="P_CTTA" />
+    <messageFlow id="m02" name="Respaldos" sourceRef="P_CTTA" targetRef="Guardar" />
+  </collaboration>
+  <process id="Process_IP_B" isExecutable="false">
+    <laneSet id="LaneSet_IP_B">
+      <lane id="Lane_Prev" name="Prevencionista de Obra">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>Copiar</flowNodeRef>
+        <flowNodeRef>Alcance</flowNodeRef>
+        <flowNodeRef>Evaluar</flowNodeRef>
+        <flowNodeRef>Motivo</flowNodeRef>
+        <flowNodeRef>Solicitar</flowNodeRef>
+        <flowNodeRef>GwMerge</flowNodeRef>
+        <flowNodeRef>Guardar</flowNodeRef>
+        <flowNodeRef>Revisar</flowNodeRef>
+        <flowNodeRef>GwConforme</flowNodeRef>
+        <flowNodeRef>Observar</flowNodeRef>
+        <flowNodeRef>Validar</flowNodeRef>
+        <flowNodeRef>End</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Obra iniciada">
+      <outgoing>f01</outgoing>
+    </startEvent>
+    <userTask id="Copiar" name="Copiar estructura e índice a la obra">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+    </userTask>
+    <userTask id="Alcance" name="Confirmar dotación, contratistas y exposición">
+      <incoming>f02</incoming>
+      <outgoing>f03</outgoing>
+    </userTask>
+    <userTask id="Evaluar" name="Evaluar si aplica cada ítem">
+      <incoming>f03</incoming>
+      <outgoing>f04</outgoing>
+      <dataOutputAssociation id="DataOut_Indice">
+        <targetRef>Data_Indice</targetRef>
+      </dataOutputAssociation>
+    </userTask>
+    <userTask id="Motivo" name="Justificar cada «No aplica»">
+      <incoming>f04</incoming>
+      <outgoing>f05</outgoing>
+    </userTask>
+    <sendTask id="Solicitar" name="Solicitar respaldos pendientes">
+      <incoming>f05</incoming>
+      <outgoing>f06</outgoing>
+    </sendTask>
+    <exclusiveGateway id="GwMerge">
+      <incoming>f06</incoming>
+      <incoming>f11</incoming>
+      <outgoing>f06b</outgoing>
+    </exclusiveGateway>
+    <receiveTask id="Guardar" name="Guardar respaldo con código y revisión">
+      <incoming>f06b</incoming>
+      <outgoing>f07</outgoing>
+    </receiveTask>
+    <userTask id="Revisar" name="Revisar el contenido mínimo">
+      <incoming>f07</incoming>
+      <outgoing>f08</outgoing>
+    </userTask>
+    <exclusiveGateway id="GwConforme" name="¿El respaldo está conforme?">
+      <incoming>f08</incoming>
+      <outgoing>f09</outgoing>
+      <outgoing>f10</outgoing>
+    </exclusiveGateway>
+    <userTask id="Observar" name="Marcar Observado y pedir corrección">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </userTask>
+    <userTask id="Validar" name="Marcar Validado y registrar la ruta">
+      <incoming>f09</incoming>
+      <outgoing>f12</outgoing>
+    </userTask>
+    <endEvent id="End" name="Índice DS 44 al día">
+      <incoming>f12</incoming>
+    </endEvent>
+    <dataObjectReference id="Data_Indice" name="Índice documental DS 44 · Excel" dataObjectRef="DataObject_Indice" />
+    <dataObject id="DataObject_Indice" />
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="Copiar" />
+    <sequenceFlow id="f02" sourceRef="Copiar" targetRef="Alcance" />
+    <sequenceFlow id="f03" sourceRef="Alcance" targetRef="Evaluar" />
+    <sequenceFlow id="f04" sourceRef="Evaluar" targetRef="Motivo" />
+    <sequenceFlow id="f05" sourceRef="Motivo" targetRef="Solicitar" />
+    <sequenceFlow id="f06" sourceRef="Solicitar" targetRef="GwMerge" />
+    <sequenceFlow id="f06b" sourceRef="GwMerge" targetRef="Guardar" />
+    <sequenceFlow id="f07" sourceRef="Guardar" targetRef="Revisar" />
+    <sequenceFlow id="f08" sourceRef="Revisar" targetRef="GwConforme" />
+    <sequenceFlow id="f09" name="Sí" sourceRef="GwConforme" targetRef="Validar" />
+    <sequenceFlow id="f10" name="No" sourceRef="GwConforme" targetRef="Observar" />
+    <sequenceFlow id="f11" sourceRef="Observar" targetRef="GwMerge" />
+    <sequenceFlow id="f12" sourceRef="Validar" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_IP_B">
+      <bpmndi:BPMNShape id="P_B_di" bpmnElement="P_B" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="2050" height="390" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Prev_di" bpmnElement="Lane_Prev" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="2020" height="390" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <omgdc:Bounds x="282" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="258.6" y="251" width="82.8" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Copiar_di" bpmnElement="Copiar">
+        <omgdc:Bounds x="430" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Alcance_di" bpmnElement="Alcance">
+        <omgdc:Bounds x="610" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evaluar_di" bpmnElement="Evaluar">
+        <omgdc:Bounds x="790" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Motivo_di" bpmnElement="Motivo">
+        <omgdc:Bounds x="970" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Solicitar_di" bpmnElement="Solicitar">
+        <omgdc:Bounds x="1150" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwMerge_di" bpmnElement="GwMerge" isMarkerVisible="true">
+        <omgdc:Bounds x="1355" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Guardar_di" bpmnElement="Guardar">
+        <omgdc:Bounds x="1510" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revisar_di" bpmnElement="Revisar">
+        <omgdc:Bounds x="1690" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwConforme_di" bpmnElement="GwConforme" isMarkerVisible="true">
+        <omgdc:Bounds x="1895" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1854" y="164" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Observar_di" bpmnElement="Observar">
+        <omgdc:Bounds x="1870" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Validar_di" bpmnElement="Validar">
+        <omgdc:Bounds x="2050" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <omgdc:Bounds x="2082" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2041.8" y="381" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Indice_di" bpmnElement="Data_Indice">
+        <omgdc:Bounds x="822" y="330" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="774" y="386" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_CTTA_di" bpmnElement="P_CTTA" isHorizontal="true">
+        <omgdc:Bounds x="160" y="26" width="2050" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="225" />
+        <omgdi:waypoint x="430" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="530" y="225" />
+        <omgdi:waypoint x="610" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="710" y="225" />
+        <omgdi:waypoint x="790" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="890" y="225" />
+        <omgdi:waypoint x="970" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="1070" y="225" />
+        <omgdi:waypoint x="1150" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="1250" y="225" />
+        <omgdi:waypoint x="1355" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06b_di" bpmnElement="f06b">
+        <omgdi:waypoint x="1405" y="225" />
+        <omgdi:waypoint x="1510" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="1610" y="225" />
+        <omgdi:waypoint x="1690" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1790" y="225" />
+        <omgdi:waypoint x="1895" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
+        <omgdi:waypoint x="1945" y="225" />
+        <omgdi:waypoint x="2050" y="225" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1983.5" y="203" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <omgdi:waypoint x="1920" y="250" />
+        <omgdi:waypoint x="1920" y="315" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1929" y="274.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <omgdi:waypoint x="1920" y="395" />
+        <omgdi:waypoint x="1920" y="485" />
+        <omgdi:waypoint x="1380" y="485" />
+        <omgdi:waypoint x="1380" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <omgdi:waypoint x="2100" y="265" />
+        <omgdi:waypoint x="2100" y="337" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m01_di" bpmnElement="m01">
+        <omgdi:waypoint x="1200" y="185" />
+        <omgdi:waypoint x="1200" y="126" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1208" y="147.5" width="133.2" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m02_di" bpmnElement="m02">
+        <omgdi:waypoint x="1560" y="126" />
+        <omgdi:waypoint x="1560" y="185" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1568" y="147.5" width="60.4" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOut_Indice_di" bpmnElement="DataOut_Indice">
+        <omgdi:waypoint x="840" y="265" />
+        <omgdi:waypoint x="840" y="330" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -50,6 +50,15 @@
           "preview_path": "bpmn/Informe-de-Obra-D-Visita-a-Terreno-y-Seguimiento-preview.svg",
           "preview_url": null
         }
+      ],
+      "informes": [
+        {
+          "nombre": "Informe final — Informe de Obra",
+          "descripcion": "Capítulo 2 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN, evaluación de madurez Hammer y diagnóstico.",
+          "archivo_path": "informes/01-informe-de-obra.pdf",
+          "archivo_url": null,
+          "orden": 1
+        }
       ]
     },
     {
@@ -59,9 +68,51 @@
       "estado": "identificado",
       "responsable_methodical": null,
       "responsable_cliente": null,
-      "descripcion": "Elaboración y entrega del informe de prevención de riesgos. Pendiente de levantamiento.",
+      "descripcion": "Gestión de la prevención de riesgos según el archivo documental DS 44 de Tocal (diseño TO-BE), contrastado con la evaluación semanal actual (IO-A).",
       "orden": 2,
-      "bpmn": []
+      "bpmn": [
+        {
+          "nombre": "Informe de Prevención — Vista general",
+          "descripcion": "Macroproceso de prevención DS 44 con sus subprocesos colapsados (diseño TO-BE).",
+          "archivo_path": "bpmn/Informe-de-Prevencion.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Informe-de-Prevencion-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "IP-B · Archivo Documental DS 44",
+          "descripcion": "Mantención del archivo documental DS 44 de la obra.",
+          "archivo_path": "bpmn/Informe-de-Prevencion-B-Archivo-Documental-DS44.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Informe-de-Prevencion-B-Archivo-Documental-DS44-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "IP-C · Accidentes e Incidentes",
+          "descripcion": "Gestión de accidentes, incidentes y enfermedades profesionales.",
+          "archivo_path": "bpmn/Informe-de-Prevencion-C-Accidentes-e-Incidentes.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Informe-de-Prevencion-C-Accidentes-e-Incidentes-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "IP-D · Solicitud y Fiscalización",
+          "descripcion": "Respuesta a solicitudes de antecedentes y fiscalizaciones.",
+          "archivo_path": "bpmn/Informe-de-Prevencion-D-Solicitud-y-Fiscalizacion.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Informe-de-Prevencion-D-Solicitud-y-Fiscalizacion-preview.svg",
+          "preview_url": null
+        }
+      ],
+      "informes": [
+        {
+          "nombre": "Informe final — Informe de Prevención",
+          "descripcion": "Capítulo 3 del informe: marco normativo, estado actual, diseño DS 44, modelamiento BPMN, evaluación de madurez Hammer y diagnóstico.",
+          "archivo_path": "informes/02-informe-de-prevencion.pdf",
+          "archivo_url": null,
+          "orden": 1
+        }
+      ]
     },
     {
       "slug": "contratacion-personal",
@@ -70,9 +121,18 @@
       "estado": "identificado",
       "responsable_methodical": null,
       "responsable_cliente": null,
-      "descripcion": "Proceso de contratación de personal. Pendiente de levantamiento.",
+      "descripcion": "Contratación y ciclo de vida del personal de obra: apertura de obra y ficha de ingreso, contrato, vencimientos y prórrogas, acreditación ante mandantes y finiquito.",
       "orden": 3,
-      "bpmn": []
+      "bpmn": [],
+      "informes": [
+        {
+          "nombre": "Informe final — Contratación y Ciclo de Vida del Personal",
+          "descripcion": "Capítulo 4 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN de los cinco subprocesos y diagnóstico.",
+          "archivo_path": "informes/03-contratacion-ciclo-vida-personal.pdf",
+          "archivo_url": null,
+          "orden": 1
+        }
+      ]
     }
   ]
 }
