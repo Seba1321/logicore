@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CT_C" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_CT_C">
+    <participant id="P_C" name="CT-C · Control de vencimientos, anexo y recontratación — Tocal" processRef="Process_CT_C" />
+  </collaboration>
+  <process id="Process_CT_C" isExecutable="false">
+    <laneSet id="LaneSet_CT_C">
+      <lane id="Lane_Eli" name="Eli (oficina central)">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>Revisar</flowNodeRef>
+        <flowNodeRef>Enviar</flowNodeRef>
+        <flowNodeRef>EndE</flowNodeRef>
+        <flowNodeRef>RegAnexo</flowNodeRef>
+        <flowNodeRef>EndProrr</flowNodeRef>
+      </lane>
+      <lane id="Lane_Adm" name="Administrador de obra">
+        <flowNodeRef>Evaluar</flowNodeRef>
+        <flowNodeRef>GwSigue</flowNodeRef>
+      </lane>
+      <lane id="Lane_RRHH" name="Encargado de RR.HH.">
+        <flowNodeRef>GwAnexo</flowNodeRef>
+        <flowNodeRef>Prorroga</flowNodeRef>
+        <flowNodeRef>Finiquitar</flowNodeRef>
+        <flowNodeRef>Nuevo</flowNodeRef>
+        <flowNodeRef>EndB</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Revisión periódica de la planilla">
+      <outgoing>f01</outgoing>
+      <timerEventDefinition id="TimerEventDefinition_Start" />
+    </startEvent>
+    <userTask id="Revisar" name="Revisar planilla por centro de costo e identificar contratos por vencer">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+    </userTask>
+    <sendTask id="Enviar" name="Enviar lista de vencimientos a la obra">
+      <incoming>f02</incoming>
+      <outgoing>f03</outgoing>
+    </sendTask>
+    <userTask id="Evaluar" name="Evaluar rendimiento del trabajador y decidir si sigue">
+      <incoming>f03</incoming>
+      <outgoing>f04</outgoing>
+    </userTask>
+    <exclusiveGateway id="GwSigue" name="¿Sigue el trabajador?">
+      <incoming>f04</incoming>
+      <outgoing>f05</outgoing>
+      <outgoing>f06</outgoing>
+    </exclusiveGateway>
+    <endEvent id="EndE" name="No sigue: término → Subproceso E">
+      <incoming>f05</incoming>
+    </endEvent>
+    <exclusiveGateway id="GwAnexo" name="¿El contrato ya tiene un anexo?">
+      <incoming>f06</incoming>
+      <outgoing>f07</outgoing>
+      <outgoing>f10</outgoing>
+    </exclusiveGateway>
+    <userTask id="Prorroga" name="Generar anexo de prórroga">
+      <incoming>f07</incoming>
+      <outgoing>f08</outgoing>
+    </userTask>
+    <userTask id="RegAnexo" name="Registrar anexo en la planilla">
+      <incoming>f08</incoming>
+      <outgoing>f09</outgoing>
+    </userTask>
+    <endEvent id="EndProrr" name="Contrato prorrogado">
+      <incoming>f09</incoming>
+    </endEvent>
+    <userTask id="Finiquitar" name="Finiquitar del ingreso original al fin del anexo (→ E)">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </userTask>
+    <userTask id="Nuevo" name="Generar nuevo contrato a plazo o por obra o faena">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+    </userTask>
+    <endEvent id="EndB" name="Nuevo contrato → Subproceso B">
+      <incoming>f12</incoming>
+    </endEvent>
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="Revisar" />
+    <sequenceFlow id="f02" sourceRef="Revisar" targetRef="Enviar" />
+    <sequenceFlow id="f03" sourceRef="Enviar" targetRef="Evaluar" />
+    <sequenceFlow id="f04" sourceRef="Evaluar" targetRef="GwSigue" />
+    <sequenceFlow id="f05" name="No" sourceRef="GwSigue" targetRef="EndE" />
+    <sequenceFlow id="f06" name="Sí" sourceRef="GwSigue" targetRef="GwAnexo" />
+    <sequenceFlow id="f07" name="No" sourceRef="GwAnexo" targetRef="Prorroga" />
+    <sequenceFlow id="f08" sourceRef="Prorroga" targetRef="RegAnexo" />
+    <sequenceFlow id="f09" sourceRef="RegAnexo" targetRef="EndProrr" />
+    <sequenceFlow id="f10" name="Sí" sourceRef="GwAnexo" targetRef="Finiquitar" />
+    <sequenceFlow id="f11" sourceRef="Finiquitar" targetRef="Nuevo" />
+    <sequenceFlow id="f12" sourceRef="Nuevo" targetRef="EndB" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_CT_C">
+      <bpmndi:BPMNShape id="P_C_di" bpmnElement="P_C" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="1690" height="520" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Eli_di" bpmnElement="Lane_Eli" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Adm_di" bpmnElement="Lane_Adm" isHorizontal="true">
+        <omgdc:Bounds x="190" y="290" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_RRHH_di" bpmnElement="Lane_RRHH" isHorizontal="true">
+        <omgdc:Bounds x="190" y="420" width="1660" height="260" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <omgdc:Bounds x="282" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="234" y="251" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revisar_di" bpmnElement="Revisar">
+        <omgdc:Bounds x="430" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Enviar_di" bpmnElement="Enviar">
+        <omgdc:Bounds x="610" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evaluar_di" bpmnElement="Evaluar">
+        <omgdc:Bounds x="790" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwSigue_di" bpmnElement="GwSigue" isMarkerVisible="true">
+        <omgdc:Bounds x="995" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1055" y="308" width="127.6" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndE_di" bpmnElement="EndE">
+        <omgdc:Bounds x="1002" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="954" y="171" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwAnexo_di" bpmnElement="GwAnexo" isMarkerVisible="true">
+        <omgdc:Bounds x="1175" y="460" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1134" y="424" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Prorroga_di" bpmnElement="Prorroga">
+        <omgdc:Bounds x="1330" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RegAnexo_di" bpmnElement="RegAnexo">
+        <omgdc:Bounds x="1510" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndProrr_di" bpmnElement="EndProrr">
+        <omgdc:Bounds x="1722" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1681.8" y="251" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Finiquitar_di" bpmnElement="Finiquitar">
+        <omgdc:Bounds x="1330" y="575" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Nuevo_di" bpmnElement="Nuevo">
+        <omgdc:Bounds x="1510" y="575" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndB_di" bpmnElement="EndB">
+        <omgdc:Bounds x="1722" y="597" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1674" y="641" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="225" />
+        <omgdi:waypoint x="430" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="530" y="225" />
+        <omgdi:waypoint x="610" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="710" y="225" />
+        <omgdi:waypoint x="840" y="225" />
+        <omgdi:waypoint x="840" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="890" y="355" />
+        <omgdi:waypoint x="995" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="1020" y="330" />
+        <omgdi:waypoint x="1020" y="243" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1029" y="278.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="1020" y="380" />
+        <omgdi:waypoint x="1020" y="485" />
+        <omgdi:waypoint x="1175" y="485" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1029" y="424.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="1225" y="485" />
+        <omgdi:waypoint x="1330" y="485" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1263.5" y="463" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1430" y="485" />
+        <omgdi:waypoint x="1470" y="485" />
+        <omgdi:waypoint x="1470" y="225" />
+        <omgdi:waypoint x="1510" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
+        <omgdi:waypoint x="1610" y="225" />
+        <omgdi:waypoint x="1722" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <omgdi:waypoint x="1200" y="510" />
+        <omgdi:waypoint x="1200" y="615" />
+        <omgdi:waypoint x="1330" y="615" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1209" y="554.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <omgdi:waypoint x="1430" y="615" />
+        <omgdi:waypoint x="1510" y="615" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <omgdi:waypoint x="1610" y="615" />
+        <omgdi:waypoint x="1722" y="615" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2290" height="710" viewBox="0 0 2290 710">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="sf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#111"/></marker><marker id="mf" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0.5,0.5 L10,4.5 L0.5,8.5 z" fill="#fff" stroke="#555" stroke-width="1"/></marker></defs>
+<rect x="30.0" y="30.0" width="2230.0" height="650.0" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="30.0" y="30.0" width="30" height="650.0" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+<g transform="translate(45.0,355.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">CT-E · Término de la relación laboral y finiquito — Tocal</text></g>
+<rect x="60.0" y="30.0" width="2200.0" height="130.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<rect x="60.0" y="30.0" width="30" height="130.0" fill="#fafafa" stroke="#333" stroke-width="1.4"/>
+<g transform="translate(75.0,95.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Administrador de obra</text></g>
+<rect x="60.0" y="550.0" width="2200.0" height="130.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<rect x="60.0" y="550.0" width="30" height="130.0" fill="#fafafa" stroke="#333" stroke-width="1.4"/>
+<g transform="translate(75.0,615.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Eli (oficina central)</text></g>
+<rect x="60.0" y="420.0" width="2200.0" height="130.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<rect x="60.0" y="420.0" width="30" height="130.0" fill="#fafafa" stroke="#333" stroke-width="1.4"/>
+<g transform="translate(75.0,485.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Mario (firma)</text></g>
+<rect x="60.0" y="160.0" width="2200.0" height="260.0" fill="none" stroke="#333" stroke-width="1.4"/>
+<rect x="60.0" y="160.0" width="30" height="260.0" fill="#fafafa" stroke="#333" stroke-width="1.4"/>
+<g transform="translate(75.0,290.0) rotate(-90)"><text x="0.0" y="3.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Encargado de RR.HH.</text></g>
+<polyline points="530.0,265.0 530.0,330.0" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#mf)"/>
+<polyline points="188.0,95.0 350.0,95.0 350.0,200.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="188.0,225.0 325.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="375.0,225.0 480.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="580.0,225.0 685.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="735.0,225.0 840.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="751.5" y="203.0" width="72.0" height="14" fill="#fff" opacity="0.9"/>
+<text x="787.5" y="215.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Plazo fijo</text>
+<polyline points="710.0,250.0 710.0,355.0 840.0,355.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="715.2" y="294.5" width="84.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="757.6" y="306.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Obra o faena</text>
+<polyline points="940.0,225.0 1045.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="940.0,355.0 1070.0,355.0 1070.0,250.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1095.0,225.0 1200.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1300.0,225.0 1340.0,225.0 1340.0,485.0 1380.0,485.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1480.0,485.0 1520.0,485.0 1520.0,225.0 1560.0,225.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1660.0,225.0 1790.0,225.0 1790.0,575.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1840.0,615.0 1945.0,615.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<polyline points="1970.0,590.0 1970.0,243.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="1982.6" y="408.5" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="1993.0" y="420.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">Sí</text>
+<polyline points="1995.0,615.0 2132.0,615.0" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#sf)"/>
+<rect x="2053.1" y="593.0" width="20.8" height="14" fill="#fff" opacity="0.9"/>
+<text x="2063.5" y="605.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#000">No</text>
+<path d="M512.0,330.0 L538.0,330.0 L548.0,340.0 L548.0,380.0 L512.0,380.0 Z" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<path d="M538.0,330.0 L538.0,340.0 L548.0,340.0" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="530.0" y="392.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">Planilla de cálculo</text><text x="530.0" y="403.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">(sueldo, días</text><text x="530.0" y="414.5" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#111">trabajados)</text>
+<rect x="1200.0" y="185.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1211.0" cy="194.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M1206.6,201.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1250.0" y="223.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Emitir</text><text x="1250.0" y="235.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">finiquito</text>
+<circle cx="2150.0" cy="615.0" r="18.0" fill="#fff" stroke="#111" stroke-width="3.2"/>
+<text x="2150.0" y="652.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Relación terminada</text>
+<circle cx="1970.0" cy="225.0" r="18.0" fill="#fff" stroke="#111" stroke-width="3.2"/>
+<text x="1970.0" y="183.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Nuevo contrato →</text><text x="1970.0" y="195.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Subproceso B</text>
+<rect x="1380.0" y="445.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1389.0,453.0 h7 M1389.0,456.0 h7 M1389.0,459.0 h7 M1389.0,453.0 a3,3 0 0 0 0,6" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1430.0" y="477.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Firmar</text><text x="1430.0" y="489.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">finiquito</text><text x="1430.0" y="501.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">(supuesto)</text>
+<rect x="1560.0" y="185.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1569.0,193.0 h7 M1569.0,196.0 h7 M1569.0,199.0 h7 M1569.0,193.0 a3,3 0 0 0 0,6" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1610.0" y="205.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Obtener firma</text><text x="1610.0" y="217.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">del trabajador,</text><text x="1610.0" y="229.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">ratificar y</text><text x="1610.0" y="241.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">pagar</text><text x="1610.0" y="253.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">(supuesto)</text>
+<polygon points="350.0,200.0 375.0,225.0 350.0,250.0 325.0,225.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M342.0,217.0 L358.0,233.0 M358.0,217.0 L342.0,233.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<polygon points="710.0,200.0 735.0,225.0 710.0,250.0 685.0,225.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M702.0,217.0 L718.0,233.0 M718.0,217.0 L702.0,233.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<text x="710.0" y="189.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">¿Modalidad?</text>
+<polygon points="1070.0,200.0 1095.0,225.0 1070.0,250.0 1045.0,225.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1062.0,217.0 L1078.0,233.0 M1078.0,217.0 L1062.0,233.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<polygon points="1970.0,590.0 1995.0,615.0 1970.0,640.0 1945.0,615.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1962.0,607.0 L1978.0,623.0 M1978.0,607.0 L1962.0,623.0" stroke="#111" stroke-width="2.2" fill="none"/>
+<text x="1970.0" y="659.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">¿Sigue trabajando?</text>
+<rect x="840.0" y="315.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="851.0" cy="324.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M846.6,331.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="890.0" y="335.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Calcular</text><text x="890.0" y="347.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">vacaciones +</text><text x="890.0" y="359.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">indemnización</text><text x="890.0" y="371.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">de 2,5 días por</text><text x="890.0" y="383.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">mes trabajado</text>
+<rect x="1740.0" y="575.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="1751.0" cy="584.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M1746.6,591.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1790.0" y="607.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Registrar fecha</text><text x="1790.0" y="619.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">de finiquito en</text><text x="1790.0" y="631.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">la planilla</text>
+<rect x="480.0" y="185.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="491.0" cy="194.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M486.6,201.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="530.0" y="205.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Revisar</text><text x="530.0" y="217.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">contrato y</text><text x="530.0" y="229.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">anexos:</text><text x="530.0" y="241.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">modalidad,</text><text x="530.0" y="253.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">fechas y sueldo</text>
+<circle cx="170.0" cy="225.0" r="18.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="170.0" y="263.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Ya tiene anexo y sigue</text><text x="170.0" y="275.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">trabajando (desde C)</text>
+<circle cx="170.0" cy="95.0" r="18.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="170.0" y="133.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">El trabajador no sigue</text><text x="170.0" y="145.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">al vencer (desde C)</text>
+<rect x="840.0" y="185.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<circle cx="851.0" cy="194.0" r="2.6" fill="none" stroke="#111" stroke-width="1.1"/><path d="M846.6,201.5 a4.4,4.4 0 0 1 8.8,0" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="890.0" y="217.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Calcular</text><text x="890.0" y="229.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">vacaciones</text><text x="890.0" y="241.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">proporcionales</text>
+</svg>

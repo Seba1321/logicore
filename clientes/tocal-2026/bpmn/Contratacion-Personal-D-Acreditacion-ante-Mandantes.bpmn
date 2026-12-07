@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CT_D" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_CT_D">
+    <participant id="P_D" name="CT-D · Acreditación de documentación ante mandantes — Tocal" processRef="Process_CT_D" />
+  </collaboration>
+  <process id="Process_CT_D" isExecutable="false">
+    <laneSet id="LaneSet_CT_D">
+      <lane id="Lane_RRHH" name="RR.HH. TOCAL">
+        <flowNodeRef>Reunir</flowNodeRef>
+        <flowNodeRef>Subir</flowNodeRef>
+        <flowNodeRef>Corregir</flowNodeRef>
+      </lane>
+      <lane id="Lane_Mand" name="Mandante">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>Exigir</flowNodeRef>
+        <flowNodeRef>Auditar</flowNodeRef>
+        <flowNodeRef>GwObs</flowNodeRef>
+        <flowNodeRef>End</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Obra para un mandante con sistema de control">
+      <outgoing>f01</outgoing>
+    </startEvent>
+    <task id="Exigir" name="Exigir la información del personal en su sistema de control">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+    </task>
+    <userTask id="Reunir" name="Reunir la documentación del personal de la obra">
+      <incoming>f02</incoming>
+      <outgoing>f03</outgoing>
+    </userTask>
+    <userTask id="Subir" name="Subir la documentación al sistema del mandante">
+      <incoming>f03</incoming>
+      <incoming>f07</incoming>
+      <outgoing>f04</outgoing>
+    </userTask>
+    <task id="Auditar" name="Auditar la documentación">
+      <incoming>f04</incoming>
+      <outgoing>f05</outgoing>
+    </task>
+    <exclusiveGateway id="GwObs" name="¿Hay observaciones?">
+      <incoming>f05</incoming>
+      <outgoing>f06</outgoing>
+      <outgoing>f08</outgoing>
+    </exclusiveGateway>
+    <userTask id="Corregir" name="Corregir y volver a subir (supuesto)">
+      <incoming>f06</incoming>
+      <outgoing>f07</outgoing>
+    </userTask>
+    <endEvent id="End" name="Personal acreditado">
+      <incoming>f08</incoming>
+    </endEvent>
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="Exigir" />
+    <sequenceFlow id="f02" sourceRef="Exigir" targetRef="Reunir" />
+    <sequenceFlow id="f03" sourceRef="Reunir" targetRef="Subir" />
+    <sequenceFlow id="f04" sourceRef="Subir" targetRef="Auditar" />
+    <sequenceFlow id="f05" sourceRef="Auditar" targetRef="GwObs" />
+    <sequenceFlow id="f06" name="Sí" sourceRef="GwObs" targetRef="Corregir" />
+    <sequenceFlow id="f07" sourceRef="Corregir" targetRef="Subir" />
+    <sequenceFlow id="f08" name="No" sourceRef="GwObs" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_CT_D">
+      <bpmndi:BPMNShape id="P_D_di" bpmnElement="P_D" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="1330" height="390" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_RRHH_di" bpmnElement="Lane_RRHH" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="1300" height="260" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Mand_di" bpmnElement="Lane_Mand" isHorizontal="true">
+        <omgdc:Bounds x="190" y="420" width="1300" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <omgdc:Bounds x="282" y="467" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="234" y="511" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Exigir_di" bpmnElement="Exigir">
+        <omgdc:Bounds x="430" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reunir_di" bpmnElement="Reunir">
+        <omgdc:Bounds x="610" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Subir_di" bpmnElement="Subir">
+        <omgdc:Bounds x="790" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Auditar_di" bpmnElement="Auditar">
+        <omgdc:Bounds x="970" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwObs_di" bpmnElement="GwObs" isMarkerVisible="true">
+        <omgdc:Bounds x="1175" y="460" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1141.8" y="518" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Corregir_di" bpmnElement="Corregir">
+        <omgdc:Bounds x="1150" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <omgdc:Bounds x="1362" y="467" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1321.8" y="511" width="116.4" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="485" />
+        <omgdi:waypoint x="430" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="530" y="485" />
+        <omgdi:waypoint x="570" y="485" />
+        <omgdi:waypoint x="570" y="355" />
+        <omgdi:waypoint x="610" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="710" y="355" />
+        <omgdi:waypoint x="790" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="890" y="355" />
+        <omgdi:waypoint x="1020" y="355" />
+        <omgdi:waypoint x="1020" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="1070" y="485" />
+        <omgdi:waypoint x="1175" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="1200" y="460" />
+        <omgdi:waypoint x="1200" y="395" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1209" y="419.5" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="1200" y="315" />
+        <omgdi:waypoint x="1200" y="225" />
+        <omgdi:waypoint x="840" y="225" />
+        <omgdi:waypoint x="840" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1225" y="485" />
+        <omgdi:waypoint x="1362" y="485" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1279.5" y="463" width="28" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

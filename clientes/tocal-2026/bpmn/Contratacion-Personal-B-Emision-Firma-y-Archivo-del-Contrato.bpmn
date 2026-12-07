@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_CT_B" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.22.0">
+  <collaboration id="Collaboration_CT_B">
+    <participant id="P_B" name="CT-B · Emisión, firma y archivo del contrato — Tocal" processRef="Process_CT_B" />
+  </collaboration>
+  <process id="Process_CT_B" isExecutable="false">
+    <laneSet id="LaneSet_CT_B">
+      <lane id="Lane_RRHH" name="Encargado de RR.HH.">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>Generar</flowNodeRef>
+        <flowNodeRef>EnviarObra</flowNodeRef>
+      </lane>
+      <lane id="Lane_Mario" name="Mario (firma)">
+        <flowNodeRef>FirmaMario</flowNodeRef>
+      </lane>
+      <lane id="Lane_Ati" name="Administrativo de obra">
+        <flowNodeRef>Imprimir</flowNodeRef>
+        <flowNodeRef>Entregar</flowNodeRef>
+        <flowNodeRef>GwPar</flowNodeRef>
+        <flowNodeRef>Archivar</flowNodeRef>
+        <flowNodeRef>Digital</flowNodeRef>
+        <flowNodeRef>GwParJoin</flowNodeRef>
+      </lane>
+      <lane id="Lane_Trab" name="Trabajador">
+        <flowNodeRef>FirmaTrab</flowNodeRef>
+      </lane>
+      <lane id="Lane_Eli" name="Eli (oficina central)">
+        <flowNodeRef>Registrar</flowNodeRef>
+        <flowNodeRef>End</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Ficha y antecedentes recibidos (desde A)">
+      <outgoing>f01</outgoing>
+    </startEvent>
+    <userTask id="Generar" name="Generar contrato desde el contrato tipo (plazo fijo u obra o faena)">
+      <incoming>f01</incoming>
+      <outgoing>f02</outgoing>
+    </userTask>
+    <manualTask id="FirmaMario" name="Firmar contrato">
+      <incoming>f02</incoming>
+      <outgoing>f03</outgoing>
+    </manualTask>
+    <sendTask id="EnviarObra" name="Enviar contrato a la obra por correo electrónico">
+      <incoming>f03</incoming>
+      <outgoing>f04</outgoing>
+    </sendTask>
+    <manualTask id="Imprimir" name="Imprimir contrato en dos copias">
+      <incoming>f04</incoming>
+      <outgoing>f05</outgoing>
+    </manualTask>
+    <manualTask id="FirmaTrab" name="Firmar contrato">
+      <incoming>f05</incoming>
+      <outgoing>f06</outgoing>
+    </manualTask>
+    <manualTask id="Entregar" name="Entregar una copia al trabajador">
+      <incoming>f06</incoming>
+      <outgoing>f07</outgoing>
+    </manualTask>
+    <parallelGateway id="GwPar">
+      <incoming>f07</incoming>
+      <outgoing>f08</outgoing>
+      <outgoing>f09</outgoing>
+    </parallelGateway>
+    <manualTask id="Archivar" name="Archivar copia física en carpeta del trabajador">
+      <incoming>f08</incoming>
+      <outgoing>f10</outgoing>
+    </manualTask>
+    <sendTask id="Digital" name="Hacer archivo digital y enviarlo a oficina central">
+      <incoming>f09</incoming>
+      <outgoing>f11</outgoing>
+    </sendTask>
+    <parallelGateway id="GwParJoin">
+      <incoming>f10</incoming>
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+    </parallelGateway>
+    <userTask id="Registrar" name="Registrar contrato en planilla Excel del centro de costo">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+      <dataOutputAssociation id="DataOut_Planilla">
+        <targetRef>Data_Planilla</targetRef>
+      </dataOutputAssociation>
+    </userTask>
+    <endEvent id="End" name="Contrato vigente → Subproceso C">
+      <incoming>f13</incoming>
+    </endEvent>
+    <dataObjectReference id="Data_Planilla" name="Planilla de contratos por centro de costo (Excel)" dataObjectRef="DataObject_Planilla" />
+    <dataObject id="DataObject_Planilla" />
+    <sequenceFlow id="f01" sourceRef="Start" targetRef="Generar" />
+    <sequenceFlow id="f02" sourceRef="Generar" targetRef="FirmaMario" />
+    <sequenceFlow id="f03" sourceRef="FirmaMario" targetRef="EnviarObra" />
+    <sequenceFlow id="f04" sourceRef="EnviarObra" targetRef="Imprimir" />
+    <sequenceFlow id="f05" sourceRef="Imprimir" targetRef="FirmaTrab" />
+    <sequenceFlow id="f06" sourceRef="FirmaTrab" targetRef="Entregar" />
+    <sequenceFlow id="f07" sourceRef="Entregar" targetRef="GwPar" />
+    <sequenceFlow id="f08" sourceRef="GwPar" targetRef="Archivar" />
+    <sequenceFlow id="f09" sourceRef="GwPar" targetRef="Digital" />
+    <sequenceFlow id="f10" sourceRef="Archivar" targetRef="GwParJoin" />
+    <sequenceFlow id="f11" sourceRef="Digital" targetRef="GwParJoin" />
+    <sequenceFlow id="f12" sourceRef="GwParJoin" targetRef="Registrar" />
+    <sequenceFlow id="f13" sourceRef="Registrar" targetRef="End" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_CT_B">
+      <bpmndi:BPMNShape id="P_B_di" bpmnElement="P_B" isHorizontal="true">
+        <omgdc:Bounds x="160" y="160" width="1690" height="780" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_RRHH_di" bpmnElement="Lane_RRHH" isHorizontal="true">
+        <omgdc:Bounds x="190" y="160" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Mario_di" bpmnElement="Lane_Mario" isHorizontal="true">
+        <omgdc:Bounds x="190" y="290" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Ati_di" bpmnElement="Lane_Ati" isHorizontal="true">
+        <omgdc:Bounds x="190" y="420" width="1660" height="260" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Trab_di" bpmnElement="Lane_Trab" isHorizontal="true">
+        <omgdc:Bounds x="190" y="680" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Eli_di" bpmnElement="Lane_Eli" isHorizontal="true">
+        <omgdc:Bounds x="190" y="810" width="1660" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <omgdc:Bounds x="282" y="207" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="234" y="251" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Generar_di" bpmnElement="Generar">
+        <omgdc:Bounds x="430" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FirmaMario_di" bpmnElement="FirmaMario">
+        <omgdc:Bounds x="430" y="315" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EnviarObra_di" bpmnElement="EnviarObra">
+        <omgdc:Bounds x="610" y="185" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Imprimir_di" bpmnElement="Imprimir">
+        <omgdc:Bounds x="610" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FirmaTrab_di" bpmnElement="FirmaTrab">
+        <omgdc:Bounds x="610" y="705" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Entregar_di" bpmnElement="Entregar">
+        <omgdc:Bounds x="790" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwPar_di" bpmnElement="GwPar">
+        <omgdc:Bounds x="995" y="460" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Archivar_di" bpmnElement="Archivar">
+        <omgdc:Bounds x="1150" y="445" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Digital_di" bpmnElement="Digital">
+        <omgdc:Bounds x="1150" y="575" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwParJoin_di" bpmnElement="GwParJoin">
+        <omgdc:Bounds x="1355" y="460" width="50" height="50" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Registrar_di" bpmnElement="Registrar">
+        <omgdc:Bounds x="1510" y="835" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <omgdc:Bounds x="1722" y="857" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1674" y="901" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Planilla_di" bpmnElement="Data_Planilla">
+        <omgdc:Bounds x="1722" y="720" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1674" y="776" width="132" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f01_di" bpmnElement="f01">
+        <omgdi:waypoint x="318" y="225" />
+        <omgdi:waypoint x="430" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f02_di" bpmnElement="f02">
+        <omgdi:waypoint x="480" y="265" />
+        <omgdi:waypoint x="480" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f03_di" bpmnElement="f03">
+        <omgdi:waypoint x="530" y="355" />
+        <omgdi:waypoint x="570" y="355" />
+        <omgdi:waypoint x="570" y="225" />
+        <omgdi:waypoint x="610" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f04_di" bpmnElement="f04">
+        <omgdi:waypoint x="660" y="265" />
+        <omgdi:waypoint x="660" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f05_di" bpmnElement="f05">
+        <omgdi:waypoint x="660" y="525" />
+        <omgdi:waypoint x="660" y="705" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f06_di" bpmnElement="f06">
+        <omgdi:waypoint x="710" y="745" />
+        <omgdi:waypoint x="750" y="745" />
+        <omgdi:waypoint x="750" y="485" />
+        <omgdi:waypoint x="790" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f07_di" bpmnElement="f07">
+        <omgdi:waypoint x="890" y="485" />
+        <omgdi:waypoint x="995" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
+        <omgdi:waypoint x="1045" y="485" />
+        <omgdi:waypoint x="1150" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
+        <omgdi:waypoint x="1020" y="510" />
+        <omgdi:waypoint x="1020" y="615" />
+        <omgdi:waypoint x="1150" y="615" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <omgdi:waypoint x="1250" y="485" />
+        <omgdi:waypoint x="1355" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <omgdi:waypoint x="1250" y="615" />
+        <omgdi:waypoint x="1380" y="615" />
+        <omgdi:waypoint x="1380" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <omgdi:waypoint x="1405" y="485" />
+        <omgdi:waypoint x="1560" y="485" />
+        <omgdi:waypoint x="1560" y="835" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <omgdi:waypoint x="1610" y="875" />
+        <omgdi:waypoint x="1722" y="875" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOut_Planilla_di" bpmnElement="DataOut_Planilla">
+        <omgdi:waypoint x="1560" y="835" />
+        <omgdi:waypoint x="1740" y="770" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

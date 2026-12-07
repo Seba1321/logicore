@@ -6,7 +6,7 @@
       "area": "Operaciones",
       "estado": "identificado",
       "responsable_methodical": null,
-      "responsable_cliente": "Gonzalo Castillo",
+      "responsable_cliente": null,
       "descripcion": "Elaboración semanal del informe de obra: evaluación de prevención, elaboración y envío por el administrador, revisión y reunión de gerencia, y visita a terreno con seguimiento.",
       "orden": 1,
       "bpmn": [
@@ -123,7 +123,48 @@
       "responsable_cliente": null,
       "descripcion": "Contratación y ciclo de vida del personal de obra: apertura de obra y ficha de ingreso, contrato, vencimientos y prórrogas, acreditación ante mandantes y finiquito.",
       "orden": 3,
-      "bpmn": [],
+      "bpmn": [
+        {
+          "nombre": "CT-A · Apertura de Obra y Ficha de Ingreso",
+          "descripcion": "Habilitación de la ficha de ingreso en la obra, decisión de modalidad y envío de antecedentes a RR.HH.",
+          "archivo_path": "bpmn/Contratacion-Personal-A-Apertura-de-Obra-y-Ficha-de-Ingreso.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-A-Apertura-de-Obra-y-Ficha-de-Ingreso-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "CT-B · Emisión, Firma y Archivo del Contrato",
+          "descripcion": "Generación del contrato, firmas, entrega de copia, archivo físico y digital y registro en la planilla del centro de costo.",
+          "archivo_path": "bpmn/Contratacion-Personal-B-Emision-Firma-y-Archivo-del-Contrato.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-B-Emision-Firma-y-Archivo-del-Contrato-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "CT-C · Control de Vencimientos y Recontratación",
+          "descripcion": "Revisión periódica de vencimientos, decisión del administrador, anexo de prórroga o finiquito y nuevo contrato.",
+          "archivo_path": "bpmn/Contratacion-Personal-C-Control-de-Vencimientos-y-Recontratacion.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-C-Control-de-Vencimientos-y-Recontratacion-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "CT-D · Acreditación ante Mandantes",
+          "descripcion": "Carga de la documentación del personal al sistema de control del mandante y su auditoría.",
+          "archivo_path": "bpmn/Contratacion-Personal-D-Acreditacion-ante-Mandantes.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-D-Acreditacion-ante-Mandantes-preview.svg",
+          "preview_url": null
+        },
+        {
+          "nombre": "CT-E · Término y Finiquito",
+          "descripcion": "Cálculo según modalidad, emisión y firma del finiquito y registro del término.",
+          "archivo_path": "bpmn/Contratacion-Personal-E-Termino-y-Finiquito.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-E-Termino-y-Finiquito-preview.svg",
+          "preview_url": null
+        }
+      ],
       "informes": [
         {
           "nombre": "Informe final — Contratación y Ciclo de Vida del Personal",

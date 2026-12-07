@@ -62,6 +62,48 @@
       "archivo_path": "hammer/informe-de-prevencion-d-solicitud-fiscalizacion.png",
       "archivo_url": null,
       "orden": 4
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Matriz de madurez — Contratación y Ciclo de Vida del Personal",
+      "archivo_path": "hammer/contratacion-personal.png",
+      "archivo_url": null,
+      "orden": 1
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Apertura de Obra y Ficha de Ingreso",
+      "archivo_path": "hammer/contratacion-personal-a-apertura-obra-ficha.png",
+      "archivo_url": null,
+      "orden": 2
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Emisión, Firma y Archivo del Contrato",
+      "archivo_path": "hammer/contratacion-personal-b-emision-firma-archivo.png",
+      "archivo_url": null,
+      "orden": 3
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Control de Vencimientos y Recontratación",
+      "archivo_path": "hammer/contratacion-personal-c-vencimientos-recontratacion.png",
+      "archivo_url": null,
+      "orden": 4
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Acreditación ante Mandantes",
+      "archivo_path": "hammer/contratacion-personal-d-acreditacion-mandantes.png",
+      "archivo_url": null,
+      "orden": 5
+    },
+    {
+      "proceso_slug": "contratacion-personal",
+      "titulo": "Término y Finiquito",
+      "archivo_path": "hammer/contratacion-personal-e-termino-finiquito.png",
+      "archivo_url": null,
+      "orden": 6
     }
   ]
 }
