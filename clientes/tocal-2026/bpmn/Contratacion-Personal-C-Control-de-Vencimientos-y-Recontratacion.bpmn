@@ -5,13 +5,13 @@
   </collaboration>
   <process id="Process_CT_C" isExecutable="false">
     <laneSet id="LaneSet_CT_C">
-      <lane id="Lane_Eli" name="Eli (oficina central)">
+      <lane id="Lane_Asis" name="Asistente de RR.HH.">
         <flowNodeRef>Start</flowNodeRef>
         <flowNodeRef>Revisar</flowNodeRef>
         <flowNodeRef>Enviar</flowNodeRef>
-        <flowNodeRef>EndE</flowNodeRef>
-        <flowNodeRef>RegAnexo</flowNodeRef>
-        <flowNodeRef>EndProrr</flowNodeRef>
+        <flowNodeRef>EndNo</flowNodeRef>
+        <flowNodeRef>Registrar</flowNodeRef>
+        <flowNodeRef>EndPro</flowNodeRef>
       </lane>
       <lane id="Lane_Adm" name="Administrador de obra">
         <flowNodeRef>Evaluar</flowNodeRef>
@@ -19,17 +19,17 @@
       </lane>
       <lane id="Lane_RRHH" name="Encargado de RR.HH.">
         <flowNodeRef>GwAnexo</flowNodeRef>
-        <flowNodeRef>Prorroga</flowNodeRef>
+        <flowNodeRef>Anexo</flowNodeRef>
         <flowNodeRef>Finiquitar</flowNodeRef>
         <flowNodeRef>Nuevo</flowNodeRef>
-        <flowNodeRef>EndB</flowNodeRef>
+        <flowNodeRef>EndNuevo</flowNodeRef>
       </lane>
     </laneSet>
     <startEvent id="Start" name="Revisión periódica de la planilla">
       <outgoing>f01</outgoing>
       <timerEventDefinition id="TimerEventDefinition_Start" />
     </startEvent>
-    <userTask id="Revisar" name="Revisar planilla por centro de costo e identificar contratos por vencer">
+    <userTask id="Revisar" name="Revisar e identificar contratos por vencer">
       <incoming>f01</incoming>
       <outgoing>f02</outgoing>
     </userTask>
@@ -46,7 +46,7 @@
       <outgoing>f05</outgoing>
       <outgoing>f06</outgoing>
     </exclusiveGateway>
-    <endEvent id="EndE" name="No sigue: término → Subproceso E">
+    <endEvent id="EndNo" name="No sigue → Subproceso E">
       <incoming>f05</incoming>
     </endEvent>
     <exclusiveGateway id="GwAnexo" name="¿El contrato ya tiene un anexo?">
@@ -54,40 +54,40 @@
       <outgoing>f07</outgoing>
       <outgoing>f10</outgoing>
     </exclusiveGateway>
-    <userTask id="Prorroga" name="Generar anexo de prórroga">
+    <manualTask id="Anexo" name="Generar anexo: prórroga o cambio de hito">
       <incoming>f07</incoming>
       <outgoing>f08</outgoing>
-    </userTask>
-    <userTask id="RegAnexo" name="Registrar anexo en la planilla">
+    </manualTask>
+    <userTask id="Registrar" name="Registrar anexo en la planilla">
       <incoming>f08</incoming>
       <outgoing>f09</outgoing>
     </userTask>
-    <endEvent id="EndProrr" name="Contrato prorrogado">
+    <endEvent id="EndPro" name="Contrato prorrogado">
       <incoming>f09</incoming>
     </endEvent>
-    <userTask id="Finiquitar" name="Finiquitar del ingreso original al fin del anexo (→ E)">
+    <manualTask id="Finiquitar" name="Finiquitar">
       <incoming>f10</incoming>
       <outgoing>f11</outgoing>
-    </userTask>
-    <userTask id="Nuevo" name="Generar nuevo contrato a plazo o por obra o faena">
+    </manualTask>
+    <manualTask id="Nuevo" name="Generar nuevo contrato">
       <incoming>f11</incoming>
       <outgoing>f12</outgoing>
-    </userTask>
-    <endEvent id="EndB" name="Nuevo contrato → Subproceso B">
+    </manualTask>
+    <endEvent id="EndNuevo" name="Nuevo contrato → Subproceso B">
       <incoming>f12</incoming>
     </endEvent>
     <sequenceFlow id="f01" sourceRef="Start" targetRef="Revisar" />
     <sequenceFlow id="f02" sourceRef="Revisar" targetRef="Enviar" />
     <sequenceFlow id="f03" sourceRef="Enviar" targetRef="Evaluar" />
     <sequenceFlow id="f04" sourceRef="Evaluar" targetRef="GwSigue" />
-    <sequenceFlow id="f05" name="No" sourceRef="GwSigue" targetRef="EndE" />
+    <sequenceFlow id="f05" name="No" sourceRef="GwSigue" targetRef="EndNo" />
     <sequenceFlow id="f06" name="Sí" sourceRef="GwSigue" targetRef="GwAnexo" />
-    <sequenceFlow id="f07" name="No" sourceRef="GwAnexo" targetRef="Prorroga" />
-    <sequenceFlow id="f08" sourceRef="Prorroga" targetRef="RegAnexo" />
-    <sequenceFlow id="f09" sourceRef="RegAnexo" targetRef="EndProrr" />
+    <sequenceFlow id="f07" name="No" sourceRef="GwAnexo" targetRef="Anexo" />
+    <sequenceFlow id="f08" sourceRef="Anexo" targetRef="Registrar" />
+    <sequenceFlow id="f09" sourceRef="Registrar" targetRef="EndPro" />
     <sequenceFlow id="f10" name="Sí" sourceRef="GwAnexo" targetRef="Finiquitar" />
     <sequenceFlow id="f11" sourceRef="Finiquitar" targetRef="Nuevo" />
-    <sequenceFlow id="f12" sourceRef="Nuevo" targetRef="EndB" />
+    <sequenceFlow id="f12" sourceRef="Nuevo" targetRef="EndNuevo" />
   </process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_CT_C">
@@ -95,7 +95,7 @@
         <omgdc:Bounds x="160" y="160" width="1690" height="520" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Eli_di" bpmnElement="Lane_Eli" isHorizontal="true">
+      <bpmndi:BPMNShape id="Lane_Asis_di" bpmnElement="Lane_Asis" isHorizontal="true">
         <omgdc:Bounds x="190" y="160" width="1660" height="130" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
@@ -131,10 +131,10 @@
           <omgdc:Bounds x="1055" y="308" width="127.6" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndE_di" bpmnElement="EndE">
+      <bpmndi:BPMNShape id="EndNo_di" bpmnElement="EndNo">
         <omgdc:Bounds x="1002" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="954" y="171" width="132" height="28" />
+          <omgdc:Bounds x="954" y="185" width="132" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GwAnexo_di" bpmnElement="GwAnexo" isMarkerVisible="true">
@@ -143,15 +143,15 @@
           <omgdc:Bounds x="1134" y="424" width="132" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Prorroga_di" bpmnElement="Prorroga">
+      <bpmndi:BPMNShape id="Anexo_di" bpmnElement="Anexo">
         <omgdc:Bounds x="1330" y="445" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="RegAnexo_di" bpmnElement="RegAnexo">
+      <bpmndi:BPMNShape id="Registrar_di" bpmnElement="Registrar">
         <omgdc:Bounds x="1510" y="185" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndProrr_di" bpmnElement="EndProrr">
+      <bpmndi:BPMNShape id="EndPro_di" bpmnElement="EndPro">
         <omgdc:Bounds x="1722" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <omgdc:Bounds x="1681.8" y="251" width="116.4" height="14" />
@@ -165,7 +165,7 @@
         <omgdc:Bounds x="1510" y="575" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndB_di" bpmnElement="EndB">
+      <bpmndi:BPMNShape id="EndNuevo_di" bpmnElement="EndNuevo">
         <omgdc:Bounds x="1722" y="597" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <omgdc:Bounds x="1674" y="641" width="132" height="28" />
@@ -212,9 +212,8 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f08_di" bpmnElement="f08">
         <omgdi:waypoint x="1430" y="485" />
-        <omgdi:waypoint x="1470" y="485" />
-        <omgdi:waypoint x="1470" y="225" />
-        <omgdi:waypoint x="1510" y="225" />
+        <omgdi:waypoint x="1560" y="485" />
+        <omgdi:waypoint x="1560" y="265" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f09_di" bpmnElement="f09">
         <omgdi:waypoint x="1610" y="225" />

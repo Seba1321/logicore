@@ -59,7 +59,7 @@
       <incoming>f08</incoming>
       <outgoing>f09</outgoing>
     </exclusiveGateway>
-    <userTask id="Enviar" name="Enviar evaluación PDR (jueves)">
+    <userTask id="Enviar" name="Enviar evaluación PDR">
       <incoming>f09</incoming>
       <outgoing>f10</outgoing>
     </userTask>

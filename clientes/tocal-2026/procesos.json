@@ -20,7 +20,7 @@
         },
         {
           "nombre": "IO-A · Evaluación de Prevención",
-          "descripcion": "Evaluación semanal de prevención de riesgos por el prevencionista de obra (jueves).",
+          "descripcion": "Evaluación semanal de prevención de riesgos por el prevencionista de obra.",
           "archivo_path": "bpmn/Informe-de-Obra-A-Evaluacion-de-Prevencion.bpmn",
           "archivo_url": null,
           "preview_path": "bpmn/Informe-de-Obra-A-Evaluacion-de-Prevencion-preview.svg",
@@ -28,7 +28,7 @@
         },
         {
           "nombre": "IO-B · Elaboración y Envío",
-          "descripcion": "Preparación del informe por el administrador u oficina técnica: PDR, avance y curvas S, EDP y adicionales, RDI y fotografías (viernes).",
+          "descripcion": "Preparación del informe por el administrador u oficina técnica: PDR, avance y curvas S, EDP y adicionales, RDI y fotografías.",
           "archivo_path": "bpmn/Informe-de-Obra-B-Elaboracion-y-Envio.bpmn",
           "archivo_url": null,
           "preview_path": "bpmn/Informe-de-Obra-B-Elaboracion-y-Envio-preview.svg",
@@ -36,7 +36,7 @@
         },
         {
           "nombre": "IO-C · Revisión y Reunión de Gerencia",
-          "descripcion": "Revisión del informe por el gerente de proyectos y reunión de gerencia de los lunes.",
+          "descripcion": "Revisión del informe por el gerente de proyectos y reunión semanal de gerencia.",
           "archivo_path": "bpmn/Informe-de-Obra-C-Revision-y-Reunion-de-Gerencia.bpmn",
           "archivo_url": null,
           "preview_path": "bpmn/Informe-de-Obra-C-Revision-y-Reunion-de-Gerencia-preview.svg",
@@ -54,7 +54,7 @@
       "informes": [
         {
           "nombre": "Informe final — Informe de Obra",
-          "descripcion": "Capítulo 2 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN, evaluación de madurez Hammer y diagnóstico.",
+          "descripcion": "Capítulo 2 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN, evaluación de madurez Hammer, diagnóstico y propuestas.",
           "archivo_path": "informes/01-informe-de-obra.pdf",
           "archivo_url": null,
           "orden": 1
@@ -107,7 +107,7 @@
       "informes": [
         {
           "nombre": "Informe final — Informe de Prevención",
-          "descripcion": "Capítulo 3 del informe: marco normativo, estado actual, diseño DS 44, modelamiento BPMN, evaluación de madurez Hammer y diagnóstico.",
+          "descripcion": "Capítulo 3 del informe: marco normativo, estado actual, diseño DS 44, modelamiento BPMN, evaluación de madurez Hammer, diagnóstico y propuestas.",
           "archivo_path": "informes/02-informe-de-prevencion.pdf",
           "archivo_url": null,
           "orden": 1
@@ -125,6 +125,14 @@
       "orden": 3,
       "bpmn": [
         {
+          "nombre": "Contratación Personal — Vista general",
+          "descripcion": "Macroproceso del ciclo de vida del personal de obra con los cinco subprocesos colapsados.",
+          "archivo_path": "bpmn/Contratacion-Personal.bpmn",
+          "archivo_url": null,
+          "preview_path": "bpmn/Contratacion-Personal-preview.svg",
+          "preview_url": null
+        },
+        {
           "nombre": "CT-A · Apertura de Obra y Ficha de Ingreso",
           "descripcion": "Habilitación de la ficha de ingreso en la obra, decisión de modalidad y envío de antecedentes a RR.HH.",
           "archivo_path": "bpmn/Contratacion-Personal-A-Apertura-de-Obra-y-Ficha-de-Ingreso.bpmn",
@@ -134,7 +142,7 @@
         },
         {
           "nombre": "CT-B · Emisión, Firma y Archivo del Contrato",
-          "descripcion": "Generación del contrato, firmas, entrega de copia, archivo físico y digital y registro en la planilla del centro de costo.",
+          "descripcion": "Cálculo del sueldo base, generación del contrato, firmas, entrega de copia, archivo físico y digital y registro en la planilla del centro de costo.",
           "archivo_path": "bpmn/Contratacion-Personal-B-Emision-Firma-y-Archivo-del-Contrato.bpmn",
           "archivo_url": null,
           "preview_path": "bpmn/Contratacion-Personal-B-Emision-Firma-y-Archivo-del-Contrato-preview.svg",
@@ -158,7 +166,7 @@
         },
         {
           "nombre": "CT-E · Término y Finiquito",
-          "descripcion": "Cálculo según modalidad, emisión y firma del finiquito y registro del término.",
+          "descripcion": "Cálculo según modalidad, emisión, firma y ratificación del finiquito, pago y registro del término.",
           "archivo_path": "bpmn/Contratacion-Personal-E-Termino-y-Finiquito.bpmn",
           "archivo_url": null,
           "preview_path": "bpmn/Contratacion-Personal-E-Termino-y-Finiquito-preview.svg",
@@ -168,7 +176,7 @@
       "informes": [
         {
           "nombre": "Informe final — Contratación y Ciclo de Vida del Personal",
-          "descripcion": "Capítulo 4 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN de los cinco subprocesos y diagnóstico.",
+          "descripcion": "Capítulo 4 del informe: levantamiento, SIPOC, RECI, modelamiento BPMN de los cinco subprocesos, evaluación de madurez Hammer, diagnóstico y plan de transformación.",
           "archivo_path": "informes/03-contratacion-ciclo-vida-personal.pdf",
           "archivo_url": null,
           "orden": 1

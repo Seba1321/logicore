@@ -112,14 +112,14 @@
 <circle cx="1250.0" cy="95.0" r="15.0" fill="none" stroke="#111" stroke-width="1.4"/>
 <path d="M1244.0,92.5 L1251.5,92.5 L1251.5,89.5 L1256.5,95.0 L1251.5,100.5 L1251.5,97.5 Z" fill="#111" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>
 <text x="1250.0" y="132.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">A</text>
+<rect x="1200.0" y="315.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1209.0,323.0 h7 M1209.0,326.0 h7 M1209.0,329.0 h7 M1209.0,323.0 a3,3 0 0 0 0,6" fill="none" stroke="#111" stroke-width="1.1"/>
+<text x="1250.0" y="347.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Presentar</text><text x="1250.0" y="359.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">avance y fotos</text><text x="1250.0" y="371.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">de cada obra</text>
 <circle cx="1070.0" cy="95.0" r="18.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
 <circle cx="1070.0" cy="95.0" r="15.0" fill="none" stroke="#111" stroke-width="1.4"/>
 <circle cx="1070.0" cy="95.0" r="12.0" fill="none" stroke="#111" stroke-width="1.2"/>
 <path d="M1070.0,95.0 L1070.0,89.0 M1070.0,95.0 L1074.0,97.0" stroke="#111" stroke-width="1.2"/>
-<text x="1070.0" y="133.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Lunes: reunión de</text><text x="1070.0" y="145.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">gerencia</text>
-<rect x="1200.0" y="315.0" width="100.0" height="80.0" rx="9" ry="9" fill="#fff" stroke="#111" stroke-width="1.8"/>
-<path d="M1209.0,323.0 h7 M1209.0,326.0 h7 M1209.0,329.0 h7 M1209.0,323.0 a3,3 0 0 0 0,6" fill="none" stroke="#111" stroke-width="1.1"/>
-<text x="1250.0" y="347.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Presentar</text><text x="1250.0" y="359.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">avance y fotos</text><text x="1250.0" y="371.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">de cada obra</text>
+<text x="1070.0" y="132.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Reunión de gerencia</text>
 <circle cx="170.0" cy="95.0" r="18.0" fill="#fff" stroke="#111" stroke-width="1.8"/>
-<text x="170.0" y="134.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Informes de obra</text><text x="170.0" y="146.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">recibidos (viernes o</text><text x="170.0" y="158.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">fin de semana)</text>
+<text x="170.0" y="133.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">Informes de obra</text><text x="170.0" y="145.0" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#111">recibidos</text>
 </svg>

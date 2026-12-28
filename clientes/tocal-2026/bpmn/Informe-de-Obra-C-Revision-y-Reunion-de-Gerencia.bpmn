@@ -11,7 +11,7 @@
         <flowNodeRef>GwDudas</flowNodeRef>
         <flowNodeRef>Contrastar</flowNodeRef>
         <flowNodeRef>GwDudasJoin</flowNodeRef>
-        <flowNodeRef>Lunes</flowNodeRef>
+        <flowNodeRef>Reunion</flowNodeRef>
         <flowNodeRef>LnkBandaCOut</flowNodeRef>
         <flowNodeRef>LnkBandaCIn</flowNodeRef>
         <flowNodeRef>Presentar</flowNodeRef>
@@ -35,7 +35,7 @@
         <flowNodeRef>Cuestionar</flowNodeRef>
       </lane>
     </laneSet>
-    <startEvent id="Start" name="Informes de obra recibidos (viernes o fin de semana)">
+    <startEvent id="Start" name="Informes de obra recibidos">
       <outgoing>f01</outgoing>
     </startEvent>
     <userTask id="Avance" name="Revisar fotos, avance y ruta crítica">
@@ -56,10 +56,10 @@
       <incoming>f06</incoming>
       <outgoing>f07</outgoing>
     </exclusiveGateway>
-    <intermediateCatchEvent id="Lunes" name="Lunes: reunión de gerencia">
+    <intermediateCatchEvent id="Reunion" name="Reunión de gerencia">
       <incoming>f07</incoming>
       <outgoing>f08</outgoing>
-      <timerEventDefinition id="TimerEventDefinition_Lunes" />
+      <timerEventDefinition id="TimerEventDefinition_Reunion" />
     </intermediateCatchEvent>
     <intermediateThrowEvent id="LnkBandaCOut" name="A">
       <incoming>f08</incoming>
@@ -139,8 +139,8 @@
     <sequenceFlow id="f04" name="Sí" sourceRef="GwDudas" targetRef="Contrastar" />
     <sequenceFlow id="f05" sourceRef="Contrastar" targetRef="GwDudasJoin" />
     <sequenceFlow id="f06" name="No" sourceRef="GwDudas" targetRef="GwDudasJoin" />
-    <sequenceFlow id="f07" sourceRef="GwDudasJoin" targetRef="Lunes" />
-    <sequenceFlow id="f08" sourceRef="Lunes" targetRef="LnkBandaCOut" />
+    <sequenceFlow id="f07" sourceRef="GwDudasJoin" targetRef="Reunion" />
+    <sequenceFlow id="f08" sourceRef="Reunion" targetRef="LnkBandaCOut" />
     <sequenceFlow id="f09" sourceRef="LnkBandaCIn" targetRef="Exponer" />
     <sequenceFlow id="f10" sourceRef="Exponer" targetRef="Comparar" />
     <sequenceFlow id="f11" sourceRef="Comparar" targetRef="GwBajo" />
@@ -181,7 +181,7 @@
       <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
         <omgdc:Bounds x="282" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="234" y="251" width="132" height="42" />
+          <omgdc:Bounds x="234" y="251" width="132" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Avance_di" bpmnElement="Avance">
@@ -202,10 +202,10 @@
         <omgdc:Bounds x="995" y="200" width="50" height="50" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lunes_di" bpmnElement="Lunes">
+      <bpmndi:BPMNShape id="Reunion_di" bpmnElement="Reunion">
         <omgdc:Bounds x="1182" y="207" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="1134" y="251" width="132" height="28" />
+          <omgdc:Bounds x="1141.8" y="251" width="116.4" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="LnkBandaCOut_di" bpmnElement="LnkBandaCOut">

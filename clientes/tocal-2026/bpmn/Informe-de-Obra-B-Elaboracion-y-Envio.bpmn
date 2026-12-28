@@ -128,7 +128,7 @@
       <incoming>f22</incoming>
       <outgoing>f23</outgoing>
     </exclusiveGateway>
-    <userTask id="PDF" name="Exportar a PDF y enviar (viernes)">
+    <userTask id="PDF" name="Exportar a PDF y enviar">
       <incoming>f23</incoming>
       <outgoing>f24</outgoing>
       <dataOutputAssociation id="DataOut_PDF">
