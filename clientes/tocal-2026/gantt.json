@@ -146,11 +146,11 @@
       "fase": "Cierre",
       "titulo": "Elaboración y entrega de informe final",
       "descripcion": "Elaboración, revisión y entrega del informe final de levantamiento, modelamiento BPMN, análisis Hammer, diagnóstico y oportunidades detectadas.",
-      "estado": "pendiente",
+      "estado": "completada",
       "responsable": "Methodical",
       "fecha_inicio": "2026-12-08",
       "fecha_fin": "2026-12-16",
-      "progreso": 0,
+      "progreso": 100,
       "peso": 1.5,
       "orden": 9,
       "dependencias": [
